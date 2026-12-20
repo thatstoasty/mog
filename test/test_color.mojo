@@ -25,9 +25,9 @@ comptime light_ascii_renderer = Renderer(mog.Profile.ascii, dark_background=Fals
 
 
 def assert_ascii(result: mist.Color) raises:
-    """Asserts that `result` is a `mist.Color.ascii`."""
+    """Asserts that `result` is a `mist.Color.ascii()`."""
     match result:
-        case .ascii:
+        case .ascii():
             pass
         case _:
             raise Error("expected an ascii color, got ", result)
@@ -134,17 +134,17 @@ def test_complete_adaptive_color() raises:
 def case_of(color: TerminalColor) -> String:
     """Returns the name of the case `color` holds."""
     match color:
-        case .no_color:
+        case .no_color(_):
             return "no_color"
-        case .basic:
+        case .basic(_):
             return "basic"
-        case .ansi:
+        case .ansi(_):
             return "ansi"
-        case .adaptive:
+        case .adaptive(_):
             return "adaptive"
-        case .complete:
+        case .complete(_):
             return "complete"
-        case .complete_adaptive:
+        case .complete_adaptive(_):
             return "complete_adaptive"
 
 

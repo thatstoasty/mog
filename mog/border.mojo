@@ -284,7 +284,7 @@ def render_horizontal_edge[lhs_origin: ImmOrigin, rhs_origin: ImmOrigin, //](lef
     # Segment `middle` once up front. Indexing it directly would be by byte rather than
     # by character, which splits multi-byte UTF-8. Re-segmenting inside the loop below
     # would repeat that work for every cell of the edge.
-    var cells = List[StringSpan[origin_of(middle)]]()
+    var cells = List[StringSpan[origin_of(middle)._get_owned_interior["bytes"]]]()
     for grapheme in middle.graphemes():
         cells.append(grapheme)
 

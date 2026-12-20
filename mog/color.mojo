@@ -18,15 +18,15 @@ struct NoColor(Equatable, Writable, TrivialRegisterPassable):
     """
 
     def color(self, renderer: Renderer) -> mist.Color:
-        """Returns a `mist.Color.ascii`.
+        """Returns a `mist.Color.ascii()`.
 
         Args:
             renderer: The renderer to use for color selection.
 
         Returns:
-            A `mist.Color.ascii`.
+            A `mist.Color.ascii()`.
         """
-        return mist.Color.ascii
+        return mist.Color.ascii()
 
 
 @fieldwise_init
@@ -57,7 +57,7 @@ struct Color(Equatable, Writable, TrivialRegisterPassable):
         Returns:
             The color value based on the terminal color profile.
 
-        The type of color returned depends on the value of the integer. Unless it's an ASCII renderer, otherwise it's always `mist.Color.ascii`.
+        The type of color returned depends on the value of the integer. Unless it's an ASCII renderer, otherwise it's always `mist.Color.ascii()`.
         * 0 - 15: `mist.Color.ansi`
         * 16 - 255: `mist.Color.ansi256`
         * 256 - 0xffffff: `mist.Color.rgb`
@@ -97,7 +97,7 @@ struct ANSIColor(Equatable, Writable, TrivialRegisterPassable):
         Returns:
             The color value based on the terminal color profile.
 
-        The type of color returned depends on the value of the integer. Unless it's an ASCII renderer, otherwise it's always `mist.Color.ascii`.
+        The type of color returned depends on the value of the integer. Unless it's an ASCII renderer, otherwise it's always `mist.Color.ascii()`.
         * 0 - 15: `mist.Color.ansi`
         * 16 - 255: `mist.Color.ansi256`
         * 256 - 0xffffff: `mist.Color.rgb`
@@ -138,7 +138,7 @@ struct AdaptiveColor(Equatable, Writable, TrivialRegisterPassable):
         Returns:
             The appropriate color based on the terminal background color.
 
-        The type of color returned depends on the value of the integer. Unless it's an ASCII renderer, otherwise it's always `mist.Color.ascii`.
+        The type of color returned depends on the value of the integer. Unless it's an ASCII renderer, otherwise it's always `mist.Color.ascii()`.
         * 0 - 15: `mist.Color.ansi`
         * 16 - 255: `mist.Color.ansi256`
         * 256 - 0xffffff: `mist.Color.rgb`
@@ -184,7 +184,7 @@ struct CompleteColor(Equatable, Writable, TrivialRegisterPassable):
         Returns:
             The appropriate color based on the terminal color profile.
 
-        The type of color returned depends on the value of the integer. Unless it's an ASCII renderer, otherwise it's always `mist.Color.ascii`.
+        The type of color returned depends on the value of the integer. Unless it's an ASCII renderer, otherwise it's always `mist.Color.ascii()`.
         * 0 - 15: `mist.Color.ansi`
         * 16 - 255: `mist.Color.ansi256`
         * 256 - 0xffffff: `mist.Color.rgb`
@@ -197,7 +197,7 @@ struct CompleteColor(Equatable, Writable, TrivialRegisterPassable):
             case .ansi:
                 return Color(self.ansi).color(renderer)
             case .ascii:
-                return mist.Color.ascii
+                return mist.Color.ascii()
 
 
 @fieldwise_init
@@ -236,7 +236,7 @@ struct CompleteAdaptiveColor(Equatable, Writable, TrivialRegisterPassable):
         Returns:
             The appropriate color based on the terminal background color.
 
-        The type of color returned depends on the value of the integer. Unless it's an ASCII renderer, otherwise it's always `mist.Color.ascii`.
+        The type of color returned depends on the value of the integer. Unless it's an ASCII renderer, otherwise it's always `mist.Color.ascii()`.
         * 0 - 15: `mist.Color.ansi`
         * 16 - 255: `mist.Color.ansi256`
         * 256 - 0xffffff: `mist.Color.rgb`
@@ -247,7 +247,7 @@ struct CompleteAdaptiveColor(Equatable, Writable, TrivialRegisterPassable):
         return self.light.color(renderer)
 
 
-__enum TerminalColor(ImplicitlyCopyable, Writable):
+union TerminalColor(ImplicitlyCopyable, Writable):
     """A type that can hold any terminal color.
 
     Each `mog.TerminalColor` implementation has a case of its own, and converts
@@ -362,7 +362,7 @@ __enum TerminalColor(ImplicitlyCopyable, Writable):
             True if the value is `no_color`, False otherwise.
         """
         match self:
-            case .no_color:
+            case .no_color(_):
                 return True
             case _:
                 return False

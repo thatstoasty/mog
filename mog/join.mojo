@@ -84,35 +84,10 @@ def join_horizontal(pos: Position, var *strs: String) -> String:
     elif str_count == 1:
         return String(strs[0])
 
-    # One span per argument, taken up front. Splitting an element of the variadic
-    # directly borrows an interior reference that is invalidated on the next
-    # iteration, so the lines could not outlive the loop that produced them. These
-    # spans live in a list of our own, which the lines can borrow from instead.
-    var whole = [StringSpan(s) for s in strs]
-
-    # Groups of strings broken into multiple lines. The lines are slices of `whole`
-    # rather than owned strings: the text is already in memory for the length of the
-    # call, so copying each line out of it only to copy it back into the result is
-    # work that buys nothing. Taking the element type from `split` keeps the origin
-    # from having to be named.
-    comptime Lines = type_of(whole[0].split(NEWLINE))
-    var blocks = List[Lines](capacity=str_count)
-
-    # Max line widths for the above text blocks
-    var max_widths = List[UInt](capacity=str_count)
-    var max_height = 0
-
-    # Break text blocks into lines and get max widths for each text block
-    for i in range(str_count):
-        var lines = whole[i].split(NEWLINE)
-        var widest = get_widest_line(lines)
-        var line_length = len(lines)
-        blocks.append(lines^)
-        max_widths.append(widest)
-        if line_length > max_height:
-            max_height = line_length
-
-    return _merge_lines(blocks, max_widths, max_height, pos)
+    # Spans over a variadic's elements are invalidated when the loop that takes them ends, so
+    # the lines cannot borrow from the arguments. Own the text and share the `List` overload.
+    var owned: List[String] = [String(s) for s in strs]
+    return join_horizontal(pos, owned)
 
 
 def join_horizontal(pos: Position, strs: List[String]) -> String:
@@ -261,27 +236,10 @@ def join_vertical(pos: Position, var *strs: String) -> String:
     elif str_count == 1:
         return String(strs[0])
 
-    # One span per argument, taken up front. Splitting an element of the variadic
-    # directly borrows an interior reference that is invalidated on the next
-    # iteration, so the lines could not outlive the loop that produced them.
-    var whole = [StringSpan(s) for s in strs]
-
-    # Groups of strings broken into multiple lines, as slices of `whole` rather than
-    # owned strings: the text is already in memory for the length of the call, so
-    # copying each line out of it only to copy it back into the result buys nothing.
-    comptime Lines = type_of(whole[0].split(NEWLINE))
-    var blocks = List[Lines](capacity=str_count)
-
-    # Max line widths for the above text blocks
-    var max_width: UInt = 0
-    for i in range(str_count):
-        var lines = whole[i].split(NEWLINE)
-        var widest = get_widest_line(lines)
-        blocks.append(lines^)
-        if widest > max_width:
-            max_width = widest
-
-    return _merge_blocks_vertically(blocks, max_width, pos)
+    # Spans over a variadic's elements are invalidated when the loop that takes them ends, so
+    # the lines cannot borrow from the arguments. Own the text and share the `List` overload.
+    var owned: List[String] = [String(s) for s in strs]
+    return join_vertical(pos, owned)
 
 
 def join_vertical(pos: Position, strs: List[String]) -> String:

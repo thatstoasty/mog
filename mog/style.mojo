@@ -56,7 +56,7 @@ struct Stylers(Movable, Writable):
     """The styler to use for whitespace characters. Only used if the style has COLOR_WHITESPACE enabled."""
 
 
-def _starts_with_space(grapheme: ImmStringSpan) -> Bool:
+def _starts_with_space(grapheme: StringSpan) -> Bool:
     """Whether a grapheme cluster's base character is whitespace.
 
     A cluster is drawn as one character and so is styled as one unit, which
@@ -2194,7 +2194,8 @@ struct Style(Writable, ImplicitlyCopyable):
         # Word wrap
         # force-wrap long strings
         if not inline and (self._width > 0):
-            input_text = _wrap_words(input_text, self._width, self._padding.left, self._padding.right)
+            var wrapped = _wrap_words(input_text, self._width, self._padding.left, self._padding.right)
+            input_text = wrapped^
 
         var stylers = _get_styles(self)
         var result = _apply_styles(_maybe_convert_tabs(self, input_text), self.uses_space_styler(), stylers)
@@ -2207,13 +2208,15 @@ struct Style(Writable, ImplicitlyCopyable):
                 var style = self._renderer.as_mist_style()
                 if color_whitespace or use_whitespace_styler:
                     style = stylers.whitespace.copy()
-                result = pad_left(result, Int(self._padding.left), style)
+                var padded = pad_left(result, Int(self._padding.left), style)
+                result = padded^
 
             if self._padding.right > 0:
                 var style = self._renderer.as_mist_style()
                 if color_whitespace or use_whitespace_styler:
                     style = stylers.whitespace.copy()
-                result = pad_right(result, Int(self._padding.right), style)
+                var padded = pad_right(result, Int(self._padding.right), style)
+                result = padded^
 
             if self._padding.top > 0:
                 result = String(NEWLINE * Int(self._padding.top), result)
@@ -2225,7 +2228,8 @@ struct Style(Writable, ImplicitlyCopyable):
         var height = self._height
         if height > 0:
             var alignment = self._alignment.vertical if self.is_set[.vertical_alignment]() else Position(0)
-            result = align_text_vertical(result, alignment, height)
+            var aligned = align_text_vertical(result, alignment, height)
+            result = aligned^
 
         # Aligning also pads every line out to the width of the widest one, so it runs for
         # more than just an explicit alignment. The one case with nothing to do is a single
@@ -2239,7 +2243,8 @@ struct Style(Writable, ImplicitlyCopyable):
             else:
                 style = self._renderer.as_mist_style()
             var alignment = self._alignment.horizontal if self.is_set[.horizontal_alignment]() else Position(0)
-            result = align_text_horizontal(result, alignment, self._width, style)
+            var aligned = align_text_horizontal(result, alignment, self._width, style)
+            result = aligned^
 
         # Apply border at the end
         if not inline:

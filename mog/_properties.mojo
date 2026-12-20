@@ -1,7 +1,7 @@
 from mog.position import Position
 from mog.color import TerminalColor, NoColor
 
-__enum PropKey(Equatable, ImplicitlyCopyable, Writable):
+enum PropKey(Equatable, ImplicitlyCopyable, Writable):
     """Property keys for the style."""
 
     case bold
@@ -384,7 +384,7 @@ struct BorderColor(Equatable, Writable, ImplicitlyCopyable):
         self.background_left = background_left^
 
 
-__enum Side(ImplicitlyCopyable, Writable):
+enum Side(ImplicitlyCopyable, Writable):
     """A side of the text area."""
 
     case top
@@ -397,7 +397,7 @@ __enum Side(ImplicitlyCopyable, Writable):
     """Indicates the left side of the text area."""
 
 
-__enum Emphasis(ImplicitlyCopyable, Writable):
+enum Emphasis(ImplicitlyCopyable, Writable):
     """Emphasis properties for the text."""
 
     case bold
@@ -422,7 +422,7 @@ __enum Emphasis(ImplicitlyCopyable, Writable):
     """Whether whitespace background is colored."""
 
 
-__enum Axis(ImplicitlyCopyable, Writable):
+enum Axis(ImplicitlyCopyable, Writable):
     """Axis for alignment and placement."""
 
     case horizontal

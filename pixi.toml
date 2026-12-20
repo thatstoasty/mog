@@ -22,22 +22,22 @@ format = "mojo format mog test examples benchmarks --line-length 120"
 
 [package]
 name = "mog"
-version = "0.4.0"
+version = "0.4.1"
 
 [package.build]
 backend = { name = "pixi-build-mojo", version = "0.*" }
 
 [dependencies]
 mojo = ">=1.3.0,<1.4.0"
-mist = { git = "https://github.com/thatstoasty/mist.git", branch = "1.3.0" }
+mist = { git = "https://github.com/thatstoasty/mist.git", tag = "v0.4.1" }
 
 [package.build-dependencies]
 mojo-compiler = ">=1.3.0,<1.4.0"
-mist = { git = "https://github.com/thatstoasty/mist.git", branch = "1.3.0" }
+mist = { git = "https://github.com/thatstoasty/mist.git", tag = "v0.4.1" }
 
 [package.host-dependencies]
 mojo-compiler = ">=1.3.0,<1.4.0"
 
 [package.run-dependencies]
 mojo-compiler = ">=1.3.0,<1.4.0"
-mist = { git = "https://github.com/thatstoasty/mist.git", branch = "1.3.0" }
+mist = { git = "https://github.com/thatstoasty/mist.git", tag = "v0.4.1" }

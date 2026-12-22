@@ -7,7 +7,7 @@ from mog._properties import Axis
 from mog.position import Position
 
 
-struct Alignment(Equatable, Writable, TrivialRegisterPassable):
+struct Alignment(Equatable, TrivialRegisterPassable, Writable):
     """Alignment represents the horizontal and vertical alignment of text.
 
     Defaults to top-left alignment.
@@ -40,9 +40,9 @@ struct Alignment(Equatable, Writable, TrivialRegisterPassable):
         self.vertical = alignment
 
 
-def align_text_horizontal[origin: ImmOrigin, //](
-    text: StringSpan[origin], pos: Position, width: UInt, style: Optional[mist.Style] = None
-) -> String:
+def align_text_horizontal[
+    origin: ImmOrigin, //
+](text: StringSpan[origin], pos: Position, width: UInt, style: Optional[mist.Style] = None) -> String:
     """Aligns the text on the horizontal axis. If the string is multi-lined, we also make all lines
     the same width by padding them with spaces. The mist style is used to style the spaces added.
 

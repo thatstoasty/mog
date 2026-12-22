@@ -134,7 +134,9 @@ def _apply_styles[origin: ImmOrigin, //](text: StringSpan[origin], use_space_sty
     return result^
 
 
-def _wrap_words[origin: ImmOrigin, //](text: StringSpan[origin], width: UInt, left_padding: UInt, right_padding: UInt) -> String:
+def _wrap_words[
+    origin: ImmOrigin, //
+](text: StringSpan[origin], width: UInt, left_padding: UInt, right_padding: UInt) -> String:
     var wrap_at = width - left_padding - right_padding
 
     # A string's display width never exceeds its byte length: ASCII is one byte per cell,
@@ -171,7 +173,9 @@ def _maybe_convert_tabs(style: Style, var text: String) -> String:
         return text.replace("\t", (whitespace * Int(default_tab_width)))
 
 
-def _style_border[origin: ImmOrigin, //](style: Style, border: StringSpan[origin], fg: TerminalColor, bg: TerminalColor) -> String:
+def _style_border[
+    origin: ImmOrigin, //
+](style: Style, border: StringSpan[origin], fg: TerminalColor, bg: TerminalColor) -> String:
     """Style a border with foreground and background colors.
 
     Args:
@@ -346,17 +350,10 @@ def _apply_margins[origin: ImmOrigin, //](style: Style, text: StringSpan[origin]
     # With no margins on any side there is nothing to add, and the work below is not
     # free: it resolves the margin background into a mist style, then rebuilds the whole
     # string twice via `pad_left`/`pad_right`, then measures it.
-    if (
-        style._margin.left == 0
-        and style._margin.right == 0
-        and style._margin.top == 0
-        and style._margin.bottom == 0
-    ):
+    if style._margin.left == 0 and style._margin.right == 0 and style._margin.top == 0 and style._margin.bottom == 0:
         return String(text)
 
-    var styler = style._renderer.as_mist_style().background(
-        color=style._margin.background.color(style._renderer)
-    )
+    var styler = style._renderer.as_mist_style().background(color=style._margin.background.color(style._renderer))
 
     # Add left and right margin
     var padded = pad_right(pad_left(text, Int(style._margin.left), styler), Int(style._margin.right), styler)
@@ -425,7 +422,7 @@ def _get_styles(style: Style) -> Stylers:
 
 # TODO: When we have properties, use it for most of these attributes which are currently
 # using leading underscore to not collide with the setter function.
-struct Style(Writable, ImplicitlyCopyable):
+struct Style(ImplicitlyCopyable, Writable):
     """Terminal styler.
 
     #### Usage:

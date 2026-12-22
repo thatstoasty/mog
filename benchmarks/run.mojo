@@ -196,9 +196,7 @@ def print_relative_performance(
             while new_str.byte_length() < 10:
                 new_str = new_str + " "
 
-            print(
-                "| " + name_pad + " | N/A        | " + new_str + " | N/A        | N/A         |"
-            )
+            print("| " + name_pad + " | N/A        | " + new_str + " | N/A        | N/A         |")
 
     print("---------------------------------------------------------------------------------------------------------")
     print("")

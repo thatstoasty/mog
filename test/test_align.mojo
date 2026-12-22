@@ -148,12 +148,8 @@ def test_fractional_align_text_vertical() raises:
     testing.assert_equal(align_text_vertical(text, Position(0.75), 5), "\n\n\nhello\n")
 
     # The named constants are the endpoints of that same split.
-    testing.assert_equal(
-        align_text_vertical(text, Position(0.0), 5), align_text_vertical(text, Position.top, 5)
-    )
-    testing.assert_equal(
-        align_text_vertical(text, Position(1.0), 5), align_text_vertical(text, Position.bottom, 5)
-    )
+    testing.assert_equal(align_text_vertical(text, Position(0.0), 5), align_text_vertical(text, Position.top, 5))
+    testing.assert_equal(align_text_vertical(text, Position(1.0), 5), align_text_vertical(text, Position.bottom, 5))
 
 
 def main() raises -> None:

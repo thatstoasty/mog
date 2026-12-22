@@ -1,6 +1,7 @@
 from mog.position import Position
 from mog.color import TerminalColor, NoColor
 
+
 enum PropKey(Equatable, ImplicitlyCopyable, Writable):
     """Property keys for the style."""
 
@@ -206,7 +207,7 @@ enum PropKey(Equatable, ImplicitlyCopyable, Writable):
         return self._index() == other._index()
 
 
-struct Properties(Equatable, Writable, TrivialRegisterPassable):
+struct Properties(Equatable, TrivialRegisterPassable, Writable):
     """Properties for a style."""
 
     var value: SIMD[DType.bool, 64]
@@ -243,7 +244,7 @@ struct Properties(Equatable, Writable, TrivialRegisterPassable):
         return self.value[key._index()]
 
 
-struct Padding(Equatable, Writable, TrivialRegisterPassable):
+struct Padding(Equatable, TrivialRegisterPassable, Writable):
     """Padding of the text area."""
 
     var top: UInt
@@ -274,7 +275,7 @@ struct Padding(Equatable, Writable, TrivialRegisterPassable):
         self.left = x
 
 
-struct Margin(Equatable, Writable, ImplicitlyCopyable):
+struct Margin(Equatable, ImplicitlyCopyable, Writable):
     """Margin of the text area."""
 
     var top: UInt
@@ -317,7 +318,7 @@ struct Margin(Equatable, Writable, ImplicitlyCopyable):
         self.background = background^
 
 
-struct Dimensions(Equatable, Writable, TrivialRegisterPassable):
+struct Dimensions(Equatable, TrivialRegisterPassable, Writable):
     """Dimensions of the text area."""
 
     var height: UInt
@@ -330,7 +331,7 @@ struct Dimensions(Equatable, Writable, TrivialRegisterPassable):
         self.width = width
 
 
-struct Coloring(Equatable, Writable, ImplicitlyCopyable):
+struct Coloring(Equatable, ImplicitlyCopyable, Writable):
     """Coloring properties for the text."""
 
     var foreground: TerminalColor
@@ -343,7 +344,7 @@ struct Coloring(Equatable, Writable, ImplicitlyCopyable):
         self.background = background
 
 
-struct BorderColor(Equatable, Writable, ImplicitlyCopyable):
+struct BorderColor(Equatable, ImplicitlyCopyable, Writable):
     """Border coloring properties for the text."""
 
     var foreground_top: TerminalColor

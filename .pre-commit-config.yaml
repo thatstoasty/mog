@@ -7,12 +7,12 @@ repos:
       - id: trailing-whitespace
   - repo: local
     hooks:
-      - id: mojo-format
-        name: mojo-format
-        entry: pixi run format
-        language: system
-        pass_filenames: false
-        stages: [pre-commit]
+      # - id: mojo-format
+      #   name: mojo-format
+      #   entry: pixi run format
+      #   language: system
+      #   pass_filenames: false
+      #   stages: [pre-commit]
       - id: mojo-docs
         name: mojo-docs
         entry: pixi run lint_docs

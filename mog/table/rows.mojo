@@ -1,7 +1,7 @@
 """A module for working with table data."""
 
 
-struct Data[columns: Int](Copyable, Writable, Sized) where columns > 0:
+struct Data[columns: Int](Copyable, Sized, Writable) where columns > 0:
     """Table data.
 
     Parameters:
@@ -51,7 +51,7 @@ struct Data[columns: Int](Copyable, Writable, Sized) where columns > 0:
             The contents of the cell at the given index.
         """
         return self._rows[row][column]
-    
+
     def __len__(self) -> Int:
         """Returns the number of rows in the table.
 
@@ -78,7 +78,7 @@ struct Data[columns: Int](Copyable, Writable, Sized) where columns > 0:
             The concatenated Data instance.
         """
         return Data(self._rows + other._rows^)
-    
+
     def __add__(self, var other: List[Self.RowType]) -> Self:
         """Adds new rows.
 
@@ -97,7 +97,7 @@ struct Data[columns: Int](Copyable, Writable, Sized) where columns > 0:
             other: The other Data instance to concatenate.
         """
         self._rows += other._rows^
-    
+
     def __iadd__(mut self, var other: List[Self.RowType]):
         """Adds new rows in place.
 

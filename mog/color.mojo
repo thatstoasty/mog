@@ -2,8 +2,9 @@
 import mist
 from mog.renderer import Renderer
 
+
 @fieldwise_init
-struct NoColor(Equatable, Writable, TrivialRegisterPassable):
+struct NoColor(Equatable, TrivialRegisterPassable, Writable):
     """Used to specify the absence of color styling. When this is active
     foreground colors will be rendered with the terminal's default text color,
     and background colors will not be drawn at all.
@@ -30,7 +31,7 @@ struct NoColor(Equatable, Writable, TrivialRegisterPassable):
 
 
 @fieldwise_init
-struct Color(Equatable, Writable, TrivialRegisterPassable):
+struct Color(Equatable, TrivialRegisterPassable, Writable):
     """Specifies a color by hex or ANSI value. For example.
 
     ### Args:
@@ -66,7 +67,7 @@ struct Color(Equatable, Writable, TrivialRegisterPassable):
 
 
 @fieldwise_init
-struct ANSIColor(Equatable, Writable, TrivialRegisterPassable):
+struct ANSIColor(Equatable, TrivialRegisterPassable, Writable):
     """Color specified by an ANSI color value. It's merely syntactic
     sugar for the more general Color function. Invalid colors will render as
     black.
@@ -106,7 +107,7 @@ struct ANSIColor(Equatable, Writable, TrivialRegisterPassable):
 
 
 @fieldwise_init
-struct AdaptiveColor(Equatable, Writable, TrivialRegisterPassable):
+struct AdaptiveColor(Equatable, TrivialRegisterPassable, Writable):
     """Provides color options for light and dark backgrounds. The
     appropriate color will be returned at runtime based on the darkness of the
     terminal background color.
@@ -150,7 +151,7 @@ struct AdaptiveColor(Equatable, Writable, TrivialRegisterPassable):
 
 
 @fieldwise_init
-struct CompleteColor(Equatable, Writable, TrivialRegisterPassable):
+struct CompleteColor(Equatable, TrivialRegisterPassable, Writable):
     """Specifies exact values for truecolor, ANSI256, and ANSI color
     profiles. Automatic color degradation will not be performed.
 
@@ -201,7 +202,7 @@ struct CompleteColor(Equatable, Writable, TrivialRegisterPassable):
 
 
 @fieldwise_init
-struct CompleteAdaptiveColor(Equatable, Writable, TrivialRegisterPassable):
+struct CompleteAdaptiveColor(Equatable, TrivialRegisterPassable, Writable):
     """Specifies exact values for truecolor, ANSI256, and ANSI color
     profiles, with separate options for light and dark backgrounds. Automatic
     color degradation will not be performed.

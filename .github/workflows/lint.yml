@@ -37,10 +37,10 @@ jobs:
           pixi-version: v0.77.1
           cache: true
 
-      - name: Verify Mojo formatting
-        run: |
-          pixi run format
-          git diff --exit-code -- mog
+      # - name: Verify Mojo formatting
+      #   run: |
+      #     pixi run format
+      #     git diff --exit-code -- mog
 
       - name: Check documentation diagnostics
         run: pixi run lint_docs

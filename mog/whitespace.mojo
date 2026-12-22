@@ -69,13 +69,9 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
 
         return self.style.render(result)
 
-    def place[origin: ImmOrigin, //](
-        self,
-        text: StringSpan[origin],
-        width: UInt,
-        height: UInt,
-        alignment: Alignment,
-    ) -> String:
+    def place[
+        origin: ImmOrigin, //
+    ](self, text: StringSpan[origin], width: UInt, height: UInt, alignment: Alignment,) -> String:
         """Places a string or text block vertically in an unstyled box of a given
         width or height.
 
@@ -96,12 +92,9 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
             alignment.vertical,
         )
 
-    def place_horizontal[origin: ImmOrigin, //](
-        self,
-        text: StringSpan[origin],
-        width: UInt,
-        alignment: Position = Position.left,
-    ) -> String:
+    def place_horizontal[
+        origin: ImmOrigin, //
+    ](self, text: StringSpan[origin], width: UInt, alignment: Position = Position.left,) -> String:
         """Places a string or text block horizontally in an unstyled
         block of a given width. If the given width is shorter than the max width of
         the string (measured by its longest line) this will be a noöp.
@@ -151,12 +144,9 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
 
         return result^
 
-    def place_vertical[origin: ImmOrigin, //](
-        self,
-        text: StringSpan[origin],
-        height: UInt,
-        alignment: Position = Position.top,
-    ) -> String:
+    def place_vertical[
+        origin: ImmOrigin, //
+    ](self, text: StringSpan[origin], height: UInt, alignment: Position = Position.top,) -> String:
         """Places a string or text block vertically in an unstyled block
         of a given height. If the given height is shorter than the height of the
         string (measured by its newlines) then this will be a noöp.
@@ -205,11 +195,10 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
 comptime default_whitespace_renderer = WhitespaceRenderer(Style(Profile.ascii))
 """The `WhitespaceRenderer` used when none is supplied. It renders with an ASCII profile, so whitespace is filled in without any color styling."""
 
-def place_horizontal[origin: ImmOrigin, //](
-    text: StringSpan[origin],
-    width: UInt,
-    alignment: Position = Position.left,
-) -> String:
+
+def place_horizontal[
+    origin: ImmOrigin, //
+](text: StringSpan[origin], width: UInt, alignment: Position = Position.left,) -> String:
     """Places a string or text block horizontally in an unstyled
     block of a given width. If the given width is shorter than the max width of
     the string (measured by its longest line) this will be a noöp.
@@ -228,11 +217,9 @@ def place_horizontal[origin: ImmOrigin, //](
     return default_whitespace_renderer.place_horizontal(text, width, alignment)
 
 
-def place_vertical[origin: ImmOrigin, //](
-    text: StringSpan[origin],
-    height: UInt,
-    alignment: Position = Position.top,
-) -> String:
+def place_vertical[
+    origin: ImmOrigin, //
+](text: StringSpan[origin], height: UInt, alignment: Position = Position.top,) -> String:
     """Places a string or text block vertically in an unstyled block
     of a given height. If the given height is shorter than the height of the
     string (measured by its newlines) then this will be a noöp.
@@ -250,12 +237,9 @@ def place_vertical[origin: ImmOrigin, //](
     return default_whitespace_renderer.place_vertical(text, height, alignment)
 
 
-def place[origin: ImmOrigin, //](
-    text: StringSpan[origin],
-    width: UInt,
-    height: UInt,
-    alignment: Alignment,
-) -> String:
+def place[
+    origin: ImmOrigin, //
+](text: StringSpan[origin], width: UInt, height: UInt, alignment: Alignment,) -> String:
     """Places a string or text block vertically in an unstyled box of a given
     width or height.
 

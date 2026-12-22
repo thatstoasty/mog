@@ -7,12 +7,9 @@ from mog._properties import Axis
 from mog.position import Position
 
 
-def _merge_lines[origin: ImmOrigin, //](
-    blocks: List[List[StringSpan[origin]]],
-    max_widths: List[UInt],
-    max_height: Int,
-    pos: Position,
-) -> String:
+def _merge_lines[
+    origin: ImmOrigin, //
+](blocks: List[List[StringSpan[origin]]], max_widths: List[UInt], max_height: Int, pos: Position,) -> String:
     """Merge a block (List of List of lines) of lines into a single String.
 
     Parameters:
@@ -128,7 +125,7 @@ def join_horizontal(pos: Position, strs: List[String]) -> String:
         The joined string.
     """
     var str_count = len(strs)
-    if str_count== 0:
+    if str_count == 0:
         return ""
     elif str_count == 1:
         return strs[0]
@@ -161,9 +158,9 @@ def join_horizontal(pos: Position, strs: List[String]) -> String:
     return _merge_lines(blocks, max_widths, max_height, pos)
 
 
-def _merge_blocks_vertically[origin: ImmOrigin, //](
-    blocks: List[List[StringSpan[origin]]], max_width: UInt, pos: Position
-) -> String:
+def _merge_blocks_vertically[
+    origin: ImmOrigin, //
+](blocks: List[List[StringSpan[origin]]], max_width: UInt, pos: Position) -> String:
     """Merge a block (List of List of lines) of lines into a single String.
 
     Parameters:
@@ -285,7 +282,7 @@ def join_vertical(pos: Position, strs: List[String]) -> String:
         The joined string.
     """
     var str_count = len(strs)
-    if str_count== 0:
+    if str_count == 0:
         return ""
     elif str_count == 1:
         return strs[0]

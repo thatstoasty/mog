@@ -6,12 +6,14 @@ from harness import run_suite
 
 
 def test_string_data_append() raises:
-    var data = Data([
-        ["Name", "Age"],
-        ["My Name", "30"],
-        ["Your Name", "25"],
-        ["Their Name", "35"],
-    ])
+    var data = Data(
+        [
+            ["Name", "Age"],
+            ["My Name", "30"],
+            ["Your Name", "25"],
+            ["Their Name", "35"],
+        ]
+    )
     testing.assert_equal(len(data), 4)
     testing.assert_equal(data.columns, 2)
 
@@ -20,12 +22,14 @@ def test_string_data_append() raises:
 
 
 def test_string_data_add() raises:
-    var data = Data([
-        ["Name", "Age"],
-        ["My Name", "30"],
-        ["Your Name", "25"],
-        ["Their Name", "35"],
-    ])
+    var data = Data(
+        [
+            ["Name", "Age"],
+            ["My Name", "30"],
+            ["Your Name", "25"],
+            ["Their Name", "35"],
+        ]
+    )
     var data2 = Data(
         [["No Name", "0"]],
     )
@@ -36,12 +40,14 @@ def test_string_data_add() raises:
 
 
 def test_string_data_iadd() raises:
-    var data = Data([
-        ["Name", "Age"],
-        ["My Name", "30"],
-        ["Your Name", "25"],
-        ["Their Name", "35"],
-    ])
+    var data = Data(
+        [
+            ["Name", "Age"],
+            ["My Name", "30"],
+            ["Your Name", "25"],
+            ["Their Name", "35"],
+        ]
+    )
     var data2 = Data(
         [["No Name", "0"]],
     )

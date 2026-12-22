@@ -103,9 +103,7 @@ def test_get_strikethrough_spaces() raises:
 
 
 def test_unset_strikethrough_spaces() raises:
-    comptime style = ansi_style.set_emphasis(.strikethrough_spaces).unset_emphasis(
-        .strikethrough_spaces
-    )
+    comptime style = ansi_style.set_emphasis(.strikethrough_spaces).unset_emphasis(.strikethrough_spaces)
     testing.assert_equal(style.render("hello"), "hello")
 
 

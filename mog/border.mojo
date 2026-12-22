@@ -3,7 +3,7 @@
 from mist.transform.ansi import printable_rune_width
 
 
-struct Border(Equatable, Writable, ImplicitlyCopyable):
+struct Border(Equatable, ImplicitlyCopyable, Writable):
     """A border to use to wrap around text."""
 
     comptime ascii = Border(
@@ -260,7 +260,9 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
         self.middle_bottom = middle_bottom
 
 
-def render_horizontal_edge[lhs_origin: ImmOrigin, rhs_origin: ImmOrigin, //](left: StringSpan[lhs_origin], var middle: String, right: StringSpan[rhs_origin], width: UInt) -> String:
+def render_horizontal_edge[
+    lhs_origin: ImmOrigin, rhs_origin: ImmOrigin, //
+](left: StringSpan[lhs_origin], var middle: String, right: StringSpan[rhs_origin], width: UInt) -> String:
     """Render the horizontal (top or bottom) portion of a border.
 
     Args:

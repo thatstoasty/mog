@@ -2,7 +2,7 @@
 import mist
 from mist.transform import truncate, word_wrap, wrap
 from mist.transform.ansi import printable_rune_width
-from mog._extensions import get_lines, get_widest_line, pad_left, pad_right, WHITESPACE, NEWLINE, DEFAULT_BUFFER_SIZE
+from mog._extensions import get_lines, get_widest_line, pad_left, pad_right, whitespace, newline, buffer_size
 from mog._properties import (
     BorderColor,
     Coloring,
@@ -33,10 +33,10 @@ from mog.position import Position
 from mog.renderer import Renderer
 
 
-comptime TAB_WIDTH = 4
+comptime tab_width = 4
 """The default tab width to use when rendering text with tabs."""
 
-comptime NO_TAB_CONVERSION = -1
+comptime no_tab_conversion = -1
 """Used to disable the replacement of tabs with spaces at render time."""
 
 
@@ -87,11 +87,11 @@ def _apply_styles[origin: ImmOrigin, //](text: StringSpan[origin], use_space_sty
     """
     var result = String(capacity_bytes=Int(Float64(text.byte_length()) * 1.5))
 
-    var lines = text.split(NEWLINE)
+    var lines = text.split(newline)
     for i in range(len(lines)):
         # Readd the newlines
         if i != 0:
-            result.write(NEWLINE)
+            result.write(newline)
 
         # If we're using a space styler, we need to check each character.
         # Look for spaces and apply a different styler.
@@ -142,7 +142,7 @@ def _wrap_words[origin: ImmOrigin, //](text: StringSpan[origin], width: UInt, le
     # sequences) costs more bytes than cells. So fitting in bytes proves it fits in
     # cells, and the two wrapping passes below can be skipped. Measuring the real width
     # to catch the remaining cases would cost more than it saves.
-    if text.byte_length() <= Int(wrap_at) and NEWLINE not in text:
+    if text.byte_length() <= Int(wrap_at) and newline not in text:
         return String(text)
 
     return wrap(word_wrap(text, wrap_at), wrap_at)
@@ -158,17 +158,17 @@ def _maybe_convert_tabs(style: Style, var text: String) -> String:
     Returns:
         The text with tabs converted to spaces.
     """
-    var DEFAULT_TAB_WIDTH: UInt = TAB_WIDTH
+    var default_tab_width: UInt = tab_width
     if style.is_set[.tab_width]():
-        DEFAULT_TAB_WIDTH = style._tab_width
+        default_tab_width = style._tab_width
 
-    if DEFAULT_TAB_WIDTH == -1:
+    if default_tab_width == -1:
         return text^
 
-    if DEFAULT_TAB_WIDTH == 0:
+    if default_tab_width == 0:
         return text.replace("\t", "")
     else:
-        return text.replace("\t", (WHITESPACE * Int(DEFAULT_TAB_WIDTH)))
+        return text.replace("\t", (whitespace * Int(default_tab_width)))
 
 
 def _style_border[origin: ImmOrigin, //](style: Style, border: StringSpan[origin], fg: TerminalColor, bg: TerminalColor) -> String:
@@ -206,7 +206,7 @@ def _apply_border[origin: ImmOrigin, //](style: Style, text: StringSpan[origin])
     """
     # Checked before copying the border: the struct holds a string per edge and corner,
     # and the common case is having no border to apply at all.
-    if style._border == Border.EMPTY:
+    if style._border == Border.empty:
         return String(text)
 
     var top_set = style.is_set[.border_top]()
@@ -220,7 +220,7 @@ def _apply_border[origin: ImmOrigin, //](style: Style, text: StringSpan[origin])
     var has_bottom = style.check_if_border_side_will_render(.bottom)
     var has_left = style.check_if_border_side_will_render(.left)
 
-    var is_no_border = border == Border.EMPTY
+    var is_no_border = border == Border.empty
 
     # If a border is set and no sides have been specifically turned on or off
     # render borders on all sides.
@@ -234,7 +234,7 @@ def _apply_border[origin: ImmOrigin, //](style: Style, text: StringSpan[origin])
     if is_no_border or (not has_top and not has_right and not has_bottom and not has_left):
         return String(text)
 
-    var lines = text.split(NEWLINE)
+    var lines = text.split(newline)
     var width = get_widest_line(lines)
     if has_left:
         if border.left == "":
@@ -285,7 +285,7 @@ def _apply_border[origin: ImmOrigin, //](style: Style, text: StringSpan[origin])
                 style._border_color.foreground_top,
                 style._border_color.background_top,
             ),
-            NEWLINE,
+            newline,
         )
 
     # Render sides once, and reuse for each line.
@@ -315,12 +315,12 @@ def _apply_border[origin: ImmOrigin, //](style: Style, text: StringSpan[origin])
             result.write(right_border)
 
         if i < len(lines) - 1:
-            result.write(NEWLINE)
+            result.write(newline)
 
     # Render bottom
     if has_bottom:
         result.write(
-            NEWLINE,
+            newline,
             _style_border(
                 style,
                 render_horizontal_edge(border.bottom_left, border.bottom, border.bottom_right, width),
@@ -367,9 +367,9 @@ def _apply_margins[origin: ImmOrigin, //](style: Style, text: StringSpan[origin]
     if not inline:
         var width = Int(get_widest_line(padded))
         if top_margin > 0:
-            padded = String((WHITESPACE * width + NEWLINE) * top_margin, padded)
+            padded = String((whitespace * width + newline) * top_margin, padded)
         if bottom_margin > 0:
-            padded.write((NEWLINE + WHITESPACE * width) * bottom_margin)
+            padded.write((newline + whitespace * width) * bottom_margin)
 
     return padded^
 
@@ -603,20 +603,20 @@ struct Style(Writable, ImplicitlyCopyable):
         self._tail = tail^
         self._foreground = NoColor()
         self._background = NoColor()
-        self._border = Border.EMPTY.copy()
+        self._border = Border.empty.copy()
 
-        if width:
-            self._width = UInt(width.value())
+        if case .some(w) = width:
+            self._width = UInt(w)
             self._properties.set[.width](True)
-        if height:
-            self._height = UInt(height.value())
+        if case .some(h) = height:
+            self._height = UInt(h)
             self._properties.set[.height](True)
 
-        if max_width:
-            self._max_width = UInt(max_width.value())
+        if case .some(mw) = max_width:
+            self._max_width = UInt(mw)
             self._properties.set[.max_width](True)
-        if max_height:
-            self._max_height = UInt(max_height.value())
+        if case .some(mh) = max_height:
+            self._max_height = UInt(mh)
             self._properties.set[.max_height](True)
 
         if not foreground.is_no_color():
@@ -626,14 +626,14 @@ struct Style(Writable, ImplicitlyCopyable):
             self._background = background
             self._properties.set[.background](True)
 
-        if border:
-            self._border = border.value().copy()
+        if case .some(b) = border:
+            self._border = b.copy()
             self._properties.set[.border_style](True)
             comptime for key in [PropKey.border_top, PropKey.border_right, PropKey.border_bottom, PropKey.border_left]:
                 self._set_attribute[key](value=True)
 
-        if emphasis:
-            match emphasis.value():
+        if case .some(emp) = emphasis:
+            match emp:
                 case .bold:
                     self._set_attribute[.bold](True)
                 case .italic:
@@ -655,22 +655,22 @@ struct Style(Writable, ImplicitlyCopyable):
                 case .color_whitespace:
                     self._set_attribute[.color_whitespace](True)
 
-        if padding:
-            self._padding = padding.value()
+        if case .some(p) = padding:
+            self._padding = p
             self._properties.set[.padding_top](True)
             self._properties.set[.padding_right](True)
             self._properties.set[.padding_bottom](True)
             self._properties.set[.padding_left](True)
 
-        if margin:
-            self._margin = margin.value()
+        if case .some(m) = margin:
+            self._margin = m
             self._properties.set[.margin_top](True)
             self._properties.set[.margin_right](True)
             self._properties.set[.margin_bottom](True)
             self._properties.set[.margin_left](True)
 
-        if alignment:
-            self._alignment = alignment.value()
+        if case .some(a) = alignment:
+            self._alignment = a
             self._properties.set[.horizontal_alignment](True)
             self._properties.set[.vertical_alignment](True)
 
@@ -757,7 +757,7 @@ struct Style(Writable, ImplicitlyCopyable):
     def tab_width(self, width: UInt) -> Self:
         """Sets the number of spaces that a tab (/t) should be rendered as.
         When set to 0, tabs will be removed. To disable the replacement of tabs with
-        spaces entirely, set this to [NO_TAB_CONVERSION].
+        spaces entirely, set this to [no_tab_conversion].
 
         By default, tabs will be replaced with 4 spaces.
 
@@ -1402,17 +1402,17 @@ struct Style(Writable, ImplicitlyCopyable):
             A new Style with the border rules set.
         """
         var new = self.copy()
-        if top:
-            new._set_attribute[.border_top](top.value())
+        if case .some(val) = top:
+            new._set_attribute[.border_top](val)
 
-        if right:
-            new._set_attribute[.border_right](right.value())
+        if case .some(val) = right:
+            new._set_attribute[.border_right](val)
 
-        if bottom:
-            new._set_attribute[.border_bottom](bottom.value())
+        if case .some(val) = bottom:
+            new._set_attribute[.border_bottom](val)
 
-        if left:
-            new._set_attribute[.border_left](left.value())
+        if case .some(val) = left:
+            new._set_attribute[.border_left](val)
         return new^
 
     def unset_border_side_rendering(
@@ -1843,20 +1843,20 @@ struct Style(Writable, ImplicitlyCopyable):
             return self.copy()
 
         var new = self.copy()
-        if top:
-            new._padding.top = UInt(top.value())
+        if case .some(val) = top:
+            new._padding.top = UInt(val)
             new._properties.set[.padding_top](True)
 
-        if right:
-            new._padding.right = UInt(right.value())
+        if case .some(val) = right:
+            new._padding.right = UInt(val)
             new._properties.set[.padding_right](True)
 
-        if bottom:
-            new._padding.bottom = UInt(bottom.value())
+        if case .some(val) = bottom:
+            new._padding.bottom = UInt(val)
             new._properties.set[.padding_bottom](True)
 
-        if left:
-            new._padding.left = UInt(left.value())
+        if case .some(val) = left:
+            new._padding.left = UInt(val)
             new._properties.set[.padding_left](True)
         return new^
 
@@ -1975,20 +1975,20 @@ struct Style(Writable, ImplicitlyCopyable):
         * Margin is applied outside the text area, outside of the border if there is one.
         """
         var new = self.copy()
-        if top:
-            new._margin.top = UInt(top.value())
+        if case .some(val) = top:
+            new._margin.top = UInt(val)
             new._properties.set[.margin_top](True)
 
-        if right:
-            new._margin.right = UInt(right.value())
+        if case .some(val) = right:
+            new._margin.right = UInt(val)
             new._properties.set[.margin_right](True)
 
-        if bottom:
-            new._margin.bottom = UInt(bottom.value())
+        if case .some(val) = bottom:
+            new._margin.bottom = UInt(val)
             new._properties.set[.margin_bottom](True)
 
-        if left:
-            new._margin.left = UInt(left.value())
+        if case .some(val) = left:
+            new._margin.left = UInt(val)
             new._properties.set[.margin_left](True)
         return new^
 
@@ -2156,7 +2156,7 @@ struct Style(Writable, ImplicitlyCopyable):
             or self._margin.right > 0
             or self._margin.bottom > 0
             or self._margin.left > 0
-            or self._border != Border.EMPTY
+            or self._border != Border.empty
             or self.check_if_inline()
         )
 
@@ -2189,7 +2189,7 @@ struct Style(Writable, ImplicitlyCopyable):
 
         var inline = self.check_if_inline()
         if inline:
-            input_text = input_text.replace(NEWLINE, "")
+            input_text = input_text.replace(newline, "")
 
         # Word wrap
         # force-wrap long strings
@@ -2219,10 +2219,10 @@ struct Style(Writable, ImplicitlyCopyable):
                 result = padded^
 
             if self._padding.top > 0:
-                result = String(NEWLINE * Int(self._padding.top), result)
+                result = String(newline * Int(self._padding.top), result)
 
             if self._padding.bottom > 0:
-                result.write(NEWLINE * Int(self._padding.bottom))
+                result.write(newline * Int(self._padding.bottom))
 
         # Alignment
         var height = self._height
@@ -2236,7 +2236,7 @@ struct Style(Writable, ImplicitlyCopyable):
         # line with no width to fill: there is no other line to match, and no target width.
         # (`get_widest_line(result) != 0` here used to stand in for "has more than one
         # line", but it is true of any non-empty text, so this never got skipped.)
-        if self._width != 0 or NEWLINE in result:
+        if self._width != 0 or newline in result:
             var style: mist.Style
             if color_whitespace or use_whitespace_styler:
                 style = stylers.whitespace.copy()
@@ -2258,11 +2258,11 @@ struct Style(Writable, ImplicitlyCopyable):
             and result.byte_length() > Int(self._max_width)
             and get_widest_line(result) > self._max_width
         ):
-            var text_lines = result.split(NEWLINE)
+            var text_lines = result.split(newline)
             var truncated = String(capacity_bytes=Int(Float64(result.byte_length()) * 1.5))
             for i in range(len(text_lines)):
                 if i != 0:
-                    truncated.write(NEWLINE)
+                    truncated.write(newline)
 
                 # Truncating rescans and rewrites any ANSI sequences on the line, so skip
                 # the lines that already fit.
@@ -2280,7 +2280,7 @@ struct Style(Writable, ImplicitlyCopyable):
             if len(final_lines) > Int(self._max_height):
                 # `final_lines` borrows from `result`, so build the joined string before
                 # assigning it back.
-                var joined_lines = NEWLINE.join(final_lines[0 : Int(self._max_height)])
+                var joined_lines = newline.join(final_lines[0 : Int(self._max_height)])
                 result = joined_lines^
 
         writer.write(result)
@@ -2298,6 +2298,6 @@ struct Style(Writable, ImplicitlyCopyable):
         Returns:
             The rendered text.
         """
-        var result = String(capacity_bytes=DEFAULT_BUFFER_SIZE)
+        var result = String(capacity_bytes=buffer_size)
         self.render(*texts, writer=result, separator=separator)
         return result^

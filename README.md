@@ -239,15 +239,15 @@ from mog import Position, Axis, Alignment
 def main():
     var style = (
         mog.Style(width=22)
-        .text_alignment(Position.LEFT, axis=.horizontal) # align text to the left on the horizontal axis
-        .text_alignment(Position.LEFT, Position.RIGHT) # left on the horizontal axis and to the right on the vertical axis
-        .text_alignment(Position.CENTER) # center on both axes
+        .text_alignment(Position.left, axis=.horizontal) # align text to the left on the horizontal axis
+        .text_alignment(Position.left, Position.right) # left on the horizontal axis and to the right on the vertical axis
+        .text_alignment(Position.center) # center on both axes
     )
 
     # equivalent
-    _ = mog.Style(alignment=Alignment(horizontal=Position.RIGHT))
-    _ = mog.Style(alignment=Alignment(horizontal=Position.LEFT, vertical=Position.RIGHT))
-    _ = mog.Style(alignment=Alignment(Position.CENTER))
+    _ = mog.Style(alignment=Alignment(horizontal=Position.right))
+    _ = mog.Style(alignment=Alignment(horizontal=Position.left, vertical=Position.right))
+    _ = mog.Style(alignment=Alignment(Position.center))
 ```
 
 ## Width and Height
@@ -287,23 +287,23 @@ def main():
     # Add a purple, rectangular border
     var style = (
         mog.Style()
-        .border(Border.NORMAL)
+        .border(Border.normal)
         .border_foreground(mog.Color(63))
     )
     
-    _ = mog.Style(border=Border.NORMAL).border_foreground(mog.Color(63)) # equivalent
+    _ = mog.Style(border=Border.normal).border_foreground(mog.Color(63)) # equivalent
 
     # Set a rounded, yellow-on-purple border to the top and left
     var another_style = (
         mog.Style()
-        .border(Border.ROUNDED)
+        .border(Border.rounded)
         .border_foreground(mog.Color(228))
         .border_background(mog.Color(63))
         .border_side_rendering(bottom=False, right=False)
     )
     
     style = (
-        mog.Style(border=Border.ROUNDED)
+        mog.Style(border=Border.rounded)
         .border_foreground(mog.Color(228))
         .border_background(mog.Color(63))
         .border_side_rendering(bottom=False, right=False)
@@ -412,7 +412,7 @@ def main():
     var style = mog.Style() # tabs will render as 4 spaces, the default
     style = style.tab_width(2) # render tabs as 2 spaces
     style = style.tab_width(0) # remove tabs entirely
-    style = style.tab_width(mog.NO_TAB_CONVERSION) # leave tabs intact
+    style = style.tab_width(mog.no_tab_conversion) # leave tabs intact
 ```
 
 ## Rendering
@@ -474,10 +474,10 @@ def main():
     var paragraph_c = "I'm doing well.\nThank you."
 
     # Horizontally join three paragraphs along their bottom edges
-    _ = mog.join_horizontal(Position.BOTTOM, paragraph_a, paragraph_b, paragraph_c)
+    _ = mog.join_horizontal(Position.bottom, paragraph_a, paragraph_b, paragraph_c)
 
     # Vertically join two paragraphs along their center axes
-    _ = mog.join_vertical(Position.CENTER, paragraph_a, paragraph_b)
+    _ = mog.join_vertical(Position.center, paragraph_a, paragraph_b)
 
     # Horizontally join three paragraphs, with the shorter ones aligning 20%
     # from the top of the tallest
@@ -519,14 +519,14 @@ def main():
     var fancy_styled_paragraph = "..."
     # Center a paragraph horizontally in a space 80 cells wide. The height of
     # the block returned will be as tall as the input paragraph.
-    var block = place_horizontal(fancy_styled_paragraph, 80, Position.CENTER)
+    var block = place_horizontal(fancy_styled_paragraph, 80, Position.center)
 
     # Place a paragraph at the bottom of a space 30 cells tall. The width of
     # the text block returned will be as wide as the input paragraph.
-    block = place_vertical(fancy_styled_paragraph, 30, Position.BOTTOM)
+    block = place_vertical(fancy_styled_paragraph, 30, Position.bottom)
 
     # Place a paragraph in the bottom right corner of a 30x80 cell space.
-    block = place(fancy_styled_paragraph, 30, 80, Alignment(horizontal=Position.RIGHT, vertical=Position.BOTTOM))
+    block = place(fancy_styled_paragraph, 30, 80, Alignment(horizontal=Position.right, vertical=Position.bottom))
 ```
 
 The `place` functions use a default `Renderer`, which attempts to detect the color profile supported and assumes a dark background terminal. If you'd like to explicitly set the color profile and background, you can create your own `Renderer`, use it's `place` methods.
@@ -538,9 +538,9 @@ from mog import Position, Profile, Alignment
 def main():
     var fancy_styled_paragraph = "..."
     var renderer = mog.WhitespaceRenderer(mog.Style(Profile.ansi))
-    var block = renderer.place_horizontal(fancy_styled_paragraph, 80, Position.CENTER)
-    block = renderer.place_vertical(fancy_styled_paragraph, 30, Position.BOTTOM)
-    block = renderer.place(fancy_styled_paragraph, 30, 80, Alignment(horizontal=Position.RIGHT, vertical=Position.BOTTOM))
+    var block = renderer.place_horizontal(fancy_styled_paragraph, 80, Position.center)
+    block = renderer.place_vertical(fancy_styled_paragraph, 30, Position.bottom)
+    block = renderer.place(fancy_styled_paragraph, 30, 80, Alignment(horizontal=Position.right, vertical=Position.bottom))
 ```
 
 ### Rendering Tables
@@ -562,7 +562,7 @@ def main():
             ["Russian", "Здравствуйте", "Привет"],
             ["Spanish", "Hola", "¿Qué tal?"],
         ]),
-        border=Border.NORMAL,
+        border=Border.normal,
         border_style=mog.Style().foreground(mog.Color(99)),
         headers=["LANGUAGE", "FORMAL", "INFORMAL"],
     )

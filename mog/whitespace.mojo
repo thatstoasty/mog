@@ -1,7 +1,7 @@
 """A module for rendering whitespace in the terminal."""
 from mist.transform import ansi
 from mist import Profile
-from mog._extensions import get_lines, get_widest_line, DEFAULT_BUFFER_SIZE, WHITESPACE, NEWLINE
+from mog._extensions import get_lines, get_widest_line, buffer_size, whitespace, newline
 from mog.align import Alignment
 from mog.position import Position
 from mog.renderer import Renderer
@@ -45,7 +45,7 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
             The rendered whitespace.
         """
         var j: UInt = 0
-        var result = String(capacity_bytes=DEFAULT_BUFFER_SIZE)
+        var result = String(capacity_bytes=buffer_size)
 
         # Cycle through runes and print them into the whitespace.
         var i: UInt = 0
@@ -65,7 +65,7 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
         #  are more than one cell wide, which could leave a one-rune gap.
         var rendered_width = ansi.printable_rune_width(result)
         if rendered_width < width:
-            result.write(WHITESPACE * Int(width - rendered_width))
+            result.write(whitespace * Int(width - rendered_width))
 
         return self.style.render(result)
 
@@ -100,7 +100,7 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
         self,
         text: StringSpan[origin],
         width: UInt,
-        alignment: Position = Position.LEFT,
+        alignment: Position = Position.left,
     ) -> String:
         """Places a string or text block horizontally in an unstyled
         block of a given width. If the given width is shorter than the max width of
@@ -117,7 +117,7 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
         Returns:
             The string with the text placed in the block.
         """
-        var lines = text.split(NEWLINE)
+        var lines = text.split(newline)
         var content_width = get_widest_line(lines)
         # Compare before subtracting: these are unsigned, so text wider than the block
         # would wrap to a huge gap and send `render` into an effectively endless loop.
@@ -128,7 +128,7 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
         var result = String(capacity_bytes=Int(Float64(text.byte_length()) * 1.25))
         for i in range(len(lines)):
             if i != 0:
-                result.write(NEWLINE)
+                result.write(newline)
 
             # Is this line shorter than the longest line? `content_width` is the widest
             # of these same lines, measured with the same function, so this subtraction
@@ -137,9 +137,9 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
             var line_width = ansi.printable_rune_width(lines[i])
             debug_assert(line_width <= content_width, "line cannot be wider than the widest line")
             var short = content_width - line_width
-            if alignment == Position.LEFT:
+            if alignment == Position.left:
                 result.write(lines[i], self.render(gap + short))
-            elif alignment == Position.RIGHT:
+            elif alignment == Position.right:
                 result.write(self.render(gap + short), lines[i])
             else:
                 # somewhere in the middle
@@ -155,7 +155,7 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
         self,
         text: StringSpan[origin],
         height: UInt,
-        alignment: Position = Position.TOP,
+        alignment: Position = Position.top,
     ) -> String:
         """Places a string or text block vertically in an unstyled block
         of a given height. If the given height is shorter than the height of the
@@ -171,44 +171,44 @@ struct WhitespaceRenderer(ImplicitlyCopyable):
         Returns:
             The string with the text placed in the block.
         """
-        var content_height = UInt(text.count(NEWLINE) + 1)
+        var content_height = UInt(text.count(newline) + 1)
         if content_height >= height:
             return String(text)
 
         var gap = height - content_height
         var empty_line = self.render(get_widest_line(text))
         var result = String(capacity_bytes=Int(Float64(text.byte_length()) * 1.25))
-        if alignment == Position.TOP:
-            result.write(text, NEWLINE)
+        if alignment == Position.top:
+            result.write(text, newline)
 
             var i: UInt = 0
             while i < gap:
                 result.write(empty_line)
                 if i < gap - 1:
-                    result.write(NEWLINE)
+                    result.write(newline)
                 i += 1
-        elif alignment == Position.BOTTOM:
-            result.write((empty_line + NEWLINE) * Int(gap), text)
+        elif alignment == Position.bottom:
+            result.write((empty_line + newline) * Int(gap), text)
         else:
             # somewhere in the middle
             var split = UInt(round(Float64(gap) * alignment.value))
             var bottom = gap - split
             var top = gap - bottom
 
-            result.write((empty_line + NEWLINE) * Int(top), text)
+            result.write((empty_line + newline) * Int(top), text)
             for _ in range(bottom):
-                result.write(NEWLINE, empty_line)
+                result.write(newline, empty_line)
 
         return result^
 
 
-comptime DEFAULT_WHITESPACE_RENDERER = WhitespaceRenderer(Style(Profile.ascii))
+comptime default_whitespace_renderer = WhitespaceRenderer(Style(Profile.ascii))
 """The `WhitespaceRenderer` used when none is supplied. It renders with an ASCII profile, so whitespace is filled in without any color styling."""
 
 def place_horizontal[origin: ImmOrigin, //](
     text: StringSpan[origin],
     width: UInt,
-    alignment: Position = Position.LEFT,
+    alignment: Position = Position.left,
 ) -> String:
     """Places a string or text block horizontally in an unstyled
     block of a given width. If the given width is shorter than the max width of
@@ -225,13 +225,13 @@ def place_horizontal[origin: ImmOrigin, //](
     Returns:
         The string with the text placed in the block.
     """
-    return DEFAULT_WHITESPACE_RENDERER.place_horizontal(text, width, alignment)
+    return default_whitespace_renderer.place_horizontal(text, width, alignment)
 
 
 def place_vertical[origin: ImmOrigin, //](
     text: StringSpan[origin],
     height: UInt,
-    alignment: Position = Position.TOP,
+    alignment: Position = Position.top,
 ) -> String:
     """Places a string or text block vertically in an unstyled block
     of a given height. If the given height is shorter than the height of the
@@ -247,7 +247,7 @@ def place_vertical[origin: ImmOrigin, //](
     Returns:
         The string with the text placed in the block.
     """
-    return DEFAULT_WHITESPACE_RENDERER.place_vertical(text, height, alignment)
+    return default_whitespace_renderer.place_vertical(text, height, alignment)
 
 
 def place[origin: ImmOrigin, //](
@@ -270,4 +270,4 @@ def place[origin: ImmOrigin, //](
     Returns:
         The string with the text placed in the block.
     """
-    return DEFAULT_WHITESPACE_RENDERER.place(text, width, height, alignment)
+    return default_whitespace_renderer.place(text, width, height, alignment)

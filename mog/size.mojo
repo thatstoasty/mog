@@ -1,6 +1,6 @@
 """A module for measuring the size of a text block in the terminal."""
 from mist.transform import ansi
-from mog._extensions import NEWLINE
+from mog._extensions import newline
 from mog._properties import Dimensions
 
 
@@ -38,7 +38,7 @@ def get_height[origin: ImmOrigin, //](text: StringSpan[origin]) -> UInt:
     Returns:
         The height of the string in cells.
     """
-    return UInt(text.count(NEWLINE) + 1)
+    return UInt(text.count(newline) + 1)
 
 
 def get_dimensions[origin: ImmOrigin, //](text: StringSpan[origin]) -> Dimensions:

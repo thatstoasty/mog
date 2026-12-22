@@ -1,6 +1,7 @@
 from std import testing
 from std.testing import TestSuite
 from mog.border import render_horizontal_edge
+from harness import run_suite
 
 
 def test_render_horizontal_edge() raises:
@@ -30,4 +31,4 @@ def test_multi_byte_middle() raises:
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

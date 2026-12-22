@@ -2,6 +2,7 @@ import mist
 from std import testing
 from std.testing import TestSuite
 from mog._extensions import get_lines, get_widest_line, pad_left, pad_right
+from harness import run_suite
 
 
 comptime ascii_style = mist.Style(mist.Profile.ascii)
@@ -75,4 +76,4 @@ def test_get_widest_line() raises:
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

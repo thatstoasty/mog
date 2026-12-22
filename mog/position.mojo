@@ -15,15 +15,15 @@ struct Position(Equatable, Writable, TrivialRegisterPassable):
     var value: Float64
     """The value of the position, between 0 and 1 inclusive."""
 
-    comptime RIGHT = Self(1.0)
+    comptime right = Self(1.0)
     """Aligns to the right."""
-    comptime TOP = Self(0.0)
+    comptime top = Self(0.0)
     """Aligns to the top."""
-    comptime BOTTOM = Self(1.0)
+    comptime bottom = Self(1.0)
     """Aligns to the bottom."""
-    comptime CENTER = Self(0.5)
+    comptime center = Self(0.5)
     """Aligns to the center."""
-    comptime LEFT = Self(0.0)
+    comptime left = Self(0.0)
     """Aligns to the left."""
 
     @implicit

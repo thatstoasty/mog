@@ -3,6 +3,7 @@ from std.testing import TestSuite
 from mog.table.util import largest, median, sum
 
 import mog
+from harness import run_suite
 
 
 def test_sum() raises:
@@ -44,4 +45,4 @@ def test_median_of_large_values() raises:
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

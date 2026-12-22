@@ -23,7 +23,7 @@ def build_chained():
         .background(mog.Color(0x7D56F4))
         .height(3)
         .padding(1, 2)
-        .text_alignment(Position.CENTER)
+        .text_alignment(Position.center)
         .max_width(40, tail="…")
     )
     _ = style^
@@ -39,7 +39,7 @@ def build_constructor():
         background=mog.Color(0x7D56F4),
         height=3,
         padding=Padding(y=1, x=2),
-        alignment=Alignment(Position.CENTER),
+        alignment=Alignment(Position.center),
         max_width=40,
         tail="…",
     )
@@ -52,8 +52,8 @@ comptime base_style = mog.Style(
     background=mog.Color(0x7D56F4),
     emphasis=Emphasis.bold,
     padding=Padding(y=1, x=2),
-    alignment=Alignment(Position.CENTER),
-    border=Border.ROUNDED,
+    alignment=Alignment(Position.center),
+    border=Border.rounded,
 )
 """A configured style, standing in for a theme or a table's cell style."""
 

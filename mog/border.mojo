@@ -6,7 +6,7 @@ from mist.transform.ansi import printable_rune_width
 struct Border(Equatable, Writable, ImplicitlyCopyable):
     """A border to use to wrap around text."""
 
-    comptime ASCII = Border(
+    comptime ascii = Border(
         top="-",
         bottom="_",
         left="|",
@@ -23,7 +23,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """A border that uses ASCII characters."""
 
-    comptime STAR = Border(
+    comptime star = Border(
         top="*",
         bottom="*",
         left="*",
@@ -40,7 +40,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """A border that uses asterisks for all edges."""
 
-    comptime PLUS = Border(
+    comptime plus = Border(
         top="+",
         bottom="+",
         left="+",
@@ -57,7 +57,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """A border that uses plus signs for all edges."""
 
-    comptime NORMAL = Border(
+    comptime normal = Border(
         top="─",
         bottom="─",
         left="│",
@@ -74,7 +74,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """A border that uses line drawing characters for all edges."""
 
-    comptime ROUNDED = Border(
+    comptime rounded = Border(
         top="─",
         bottom="─",
         left="│",
@@ -91,7 +91,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """A border that uses rounded corners."""
 
-    comptime BLOCK = Border(
+    comptime block = Border(
         top="█",
         bottom="█",
         left="█",
@@ -107,7 +107,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """A border that uses block characters for all edges."""
 
-    comptime OUTER_HALF_BLOCK = Border(
+    comptime outer_half_block = Border(
         top="▀",
         bottom="▄",
         left="▌",
@@ -119,7 +119,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """Outer half thick block border."""
 
-    comptime INNER_HALF_BLOCK = Border(
+    comptime inner_half_block = Border(
         top="▄",
         bottom="▀",
         left="▐",
@@ -131,7 +131,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """Inner half thick block border."""
 
-    comptime THICK = Border(
+    comptime thick = Border(
         top="━",
         bottom="━",
         left="┃",
@@ -148,7 +148,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """Thick line border."""
 
-    comptime DOUBLE = Border(
+    comptime double = Border(
         top="═",
         bottom="═",
         left="║",
@@ -165,7 +165,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """Double line border."""
 
-    comptime HIDDEN = Border(
+    comptime hidden = Border(
         top=" ",
         bottom=" ",
         left=" ",
@@ -182,7 +182,7 @@ struct Border(Equatable, Writable, ImplicitlyCopyable):
     )
     """A border that is invisible, all edges are one space."""
 
-    comptime EMPTY = Border()
+    comptime empty = Border()
     """No border, all edges are empty strings."""
 
     var top: String

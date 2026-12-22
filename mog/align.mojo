@@ -2,7 +2,7 @@
 
 import mist
 from mist.transform.ansi import printable_rune_width
-from mog._extensions import get_widest_line, NEWLINE, WHITESPACE
+from mog._extensions import get_widest_line, newline, whitespace
 from mog._properties import Axis
 from mog.position import Position
 
@@ -18,7 +18,7 @@ struct Alignment(Equatable, Writable, TrivialRegisterPassable):
     var vertical: Position
     """The vertical alignment of the text."""
 
-    def __init__(out self, *, horizontal: Position = Position.LEFT, vertical: Position = Position.TOP):
+    def __init__(out self, *, horizontal: Position = Position.left, vertical: Position = Position.top):
         """Initializes a new Alignment.
 
         Defaults to top-left alignment.
@@ -55,14 +55,14 @@ def align_text_horizontal[origin: ImmOrigin, //](
     Returns:
         The aligned text.
     """
-    var lines = text.split(NEWLINE)
+    var lines = text.split(newline)
     var widest_line = get_widest_line(lines)
 
     # If the text is empty, just return (styled) padding up to the width passed.
     if len(lines) == 0:
-        var spaces = WHITESPACE * Int(width)
-        if style:
-            return style.value().render(spaces)
+        var spaces = whitespace * Int(width)
+        if case .some(s) = style:
+            return s.render(spaces)
         return spaces^
 
     var aligned = String(capacity_bytes=Int(Float64(text.byte_length()) * 1.25))
@@ -84,17 +84,17 @@ def align_text_horizontal[origin: ImmOrigin, //](
             # A side of zero writes nothing: handing an empty string to the styler
             # would wrap it in escape sequences that paint nothing.
             if left > 0:
-                var spaces = WHITESPACE * left
+                var spaces = whitespace * left
                 padded.write(style.value().render(spaces) if style else spaces)
             padded.write(line)
             if right > 0:
-                var spaces = WHITESPACE * right
+                var spaces = whitespace * right
                 padded.write(style.value().render(spaces) if style else spaces)
             line = padded^
 
         aligned.write(line)
         if i < len(lines) - 1:
-            aligned.write(NEWLINE)
+            aligned.write(newline)
 
     return aligned^
 
@@ -112,7 +112,7 @@ def align_text_vertical[origin: ImmOrigin, //](text: StringSpan[origin], pos: Po
     Returns:
         The aligned text.
     """
-    var text_height = text.count(NEWLINE) + 1
+    var text_height = text.count(newline) + 1
     if Int(height) < text_height:
         return String(text)
 
@@ -124,4 +124,4 @@ def align_text_vertical[origin: ImmOrigin, //](text: StringSpan[origin], pos: Po
     # text unpadded for any other position, ignoring the requested height.
     var top_padding = Int(Float64(remaining_height) * pos.value)
     var bottom_padding = remaining_height - top_padding
-    return String(NEWLINE * top_padding, text, NEWLINE * bottom_padding)
+    return String(newline * top_padding, text, newline * bottom_padding)

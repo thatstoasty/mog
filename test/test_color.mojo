@@ -12,6 +12,7 @@ from mog.color import (
 )
 from mog.renderer import Renderer
 import mog
+from harness import run_suite
 
 
 comptime true_color_renderer = Renderer(mog.Profile.true_color)
@@ -218,4 +219,4 @@ def test_any_terminal_color_write_to() raises:
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

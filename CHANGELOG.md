@@ -21,10 +21,10 @@ give the old spelling for each one.
   still converts into one implicitly, so passing a color to a `Style` is
   unchanged.
 - The border presets are members of `Border` instead of module-level constants:
-  `ROUNDED_BORDER` becomes `Border.ROUNDED`, `NORMAL_BORDER` becomes
-  `Border.NORMAL`, and so on for `ASCII`, `STAR`, `PLUS`, `BLOCK`,
+  `ROUNDED_BORDER` becomes `Border.rounded`, `NORMAL_BORDER` becomes
+  `Border.normal`, and so on for `ASCII`, `STAR`, `PLUS`, `BLOCK`,
   `OUTER_HALF_BLOCK`, `INNER_HALF_BLOCK`, `THICK`, `DOUBLE` and `HIDDEN`.
-  `NO_BORDER` becomes `Border.EMPTY`.
+  `NO_BORDER` becomes `Border.empty`.
 - `Emphasis`, `Axis`, `Side` and `PropKey` are enums, and their cases are
   lowercase: `Emphasis.BOLD` becomes `Emphasis.bold`, `Axis.HORIZONTAL` becomes
   `Axis.horizontal`. `Position`'s constants are unchanged.
@@ -37,8 +37,8 @@ give the old spelling for each one.
 - `Padding` and `Margin` take `x` and `y` for their two-axis constructor,
   previously `x_width` and `y_width`.
 - `Style.text_alignment` takes the axis as a keyword argument:
-  `text_alignment(Position.LEFT, axis=.horizontal)`, previously
-  `text_alignment(Axis.HORIZONTAL, Position.LEFT)`. The one-argument and
+  `text_alignment(Position.left, axis=.horizontal)`, previously
+  `text_alignment(Axis.HORIZONTAL, Position.left)`. The one-argument and
   two-argument overloads are unchanged.
 - `align_text_horizontal` and `align_text_vertical` now honour any `Position`,
   not only the named constants. See **Fixed**.

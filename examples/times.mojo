@@ -15,10 +15,10 @@ def test_horizontal_joined_paragraphs():
     var style = mog.Style(
         width=50,
         foreground=mog.Color(0xC9A0DC),
-        border=Border.ROUNDED,
+        border=Border.rounded,
         emphasis=Emphasis.bold,
         padding=Padding(1),
-        alignment=Alignment(horizontal=Position.CENTER),
+        alignment=Alignment(horizontal=Position.center),
     ).border_foreground(mog.Color(0x39E506))
     var style_build_duration = perf_counter_ns() - style_build_start
     print("Style build duration: ", style_build_duration, Float64(style_build_duration) / 1e9)
@@ -27,7 +27,7 @@ def test_horizontal_joined_paragraphs():
     print(style.render("You should be able to join blocks of different heights"))
     print(
         join_horizontal(
-            Position.TOP,
+            Position.top,
             style.render("You should be able to join blocks of different heights"),
             style.render(
                 "Hello World!\nThis is a test of the mog style system. Which"
@@ -42,7 +42,7 @@ def test_horizontal_joined_paragraphs():
     )
     print(
         join_horizontal(
-            Position.BOTTOM,
+            Position.bottom,
             style.render("You should be able to join blocks of different heights"),
             style.render(
                 "Hello World!\nThis is a test of the mog style system. Which"
@@ -57,7 +57,7 @@ def test_horizontal_joined_paragraphs():
     )
     print(
         join_horizontal(
-            Position.CENTER,
+            Position.center,
             style.render("You should be able to join blocks of different heights"),
             style.render(
                 "Hello World!\nThis is a test of the mog style system. Which"
@@ -78,14 +78,14 @@ def test_borderless_paragraph():
     var borderless_style = mog.Style(
         width=50,
         background=mog.Color(0xC9A0DC),
-        border=Border.HIDDEN,
+        border=Border.hidden,
         padding=Padding(1, 2),
-        alignment=Alignment(horizontal=Position.CENTER),
+        alignment=Alignment(horizontal=Position.center),
     )
 
     print(
         join_horizontal(
-            Position.CENTER,
+            Position.center,
             borderless_style.render("You should be able to join blocks of different heights"),
             borderless_style.render(
                 "Hello World!\nThis is a test of the mog style system. Which"

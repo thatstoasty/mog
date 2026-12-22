@@ -6,6 +6,7 @@ from mog.size import get_width, get_height
 from mog.style import _maybe_convert_tabs, _apply_border
 from mog._properties import PropKey
 from mog import Position, Profile, Emphasis, Axis
+from harness import run_suite
 
 
 comptime ansi_style = mog.Style(Profile.ansi)
@@ -175,7 +176,7 @@ def test_get_inline() raises:
 
 def test_inline() raises:
     # Inline will ignore border, padding, and margin rendering.
-    comptime style = ansi_style.inline().border(mog.Border.PLUS).padding(1).margin(1)
+    comptime style = ansi_style.inline().border(mog.Border.plus).padding(1).margin(1)
     testing.assert_equal(style.render("hello"), "hello")
 
     # Turn on inline (flag has a value set), but then set it to False (flag has value set, value is False).
@@ -315,21 +316,21 @@ def test_unset_max_height() raises:
 def test_horizontal_alignment() raises:
     comptime style = ansi_style.width(9)
     testing.assert_equal(
-        style.text_alignment(Position.LEFT, axis=.horizontal).render("hello"),
+        style.text_alignment(Position.left, axis=.horizontal).render("hello"),
         "hello    ",
     )
     testing.assert_equal(
-        style.text_alignment(Position.RIGHT, axis=.horizontal).render("hello"),
+        style.text_alignment(Position.right, axis=.horizontal).render("hello"),
         "    hello",
     )
     testing.assert_equal(
-        style.text_alignment(Position.CENTER, axis=.horizontal).render("hello"),
+        style.text_alignment(Position.center, axis=.horizontal).render("hello"),
         "  hello  ",
     )
 
 
 def test_unset_horizontal_alignment() raises:
-    comptime style = ansi_style.width(9).text_alignment(Position.CENTER, axis=.horizontal).unset_text_alignment(
+    comptime style = ansi_style.width(9).text_alignment(Position.center, axis=.horizontal).unset_text_alignment(
         .horizontal
     )
     testing.assert_equal(style.render("hello"), "hello    ")
@@ -338,21 +339,21 @@ def test_unset_horizontal_alignment() raises:
 def test_vertical_alignment() raises:
     comptime style = ansi_style.height(3)
     testing.assert_equal(
-        style.text_alignment(Position.TOP, axis=.vertical).render("hello"),
+        style.text_alignment(Position.top, axis=.vertical).render("hello"),
         "hello\n     \n     ",
     )
     testing.assert_equal(
-        style.text_alignment(Position.BOTTOM, axis=.vertical).render("hello"),
+        style.text_alignment(Position.bottom, axis=.vertical).render("hello"),
         "     \n     \nhello",
     )
     testing.assert_equal(
-        style.text_alignment(Position.CENTER, axis=.vertical).render("hello"),
+        style.text_alignment(Position.center, axis=.vertical).render("hello"),
         "     \nhello\n     ",
     )
 
 
 def test_unset_vertical_alignment() raises:
-    comptime style = ansi_style.height(3).text_alignment(Position.CENTER, axis=.vertical).unset_text_alignment(
+    comptime style = ansi_style.height(3).text_alignment(Position.center, axis=.vertical).unset_text_alignment(
         .vertical
     )
     testing.assert_equal(style.render("hello"), "hello\n     \n     ")
@@ -361,29 +362,29 @@ def test_unset_vertical_alignment() raises:
 def test_alignment() raises:
     comptime style = ansi_style.width(9)
     testing.assert_equal(
-        style.text_alignment(Position.LEFT, axis=.horizontal).render("hello"),
+        style.text_alignment(Position.left, axis=.horizontal).render("hello"),
         "hello    ",
     )
     testing.assert_equal(
-        style.text_alignment(Position.RIGHT, axis=.horizontal).render("hello"),
+        style.text_alignment(Position.right, axis=.horizontal).render("hello"),
         "    hello",
     )
     testing.assert_equal(
-        style.text_alignment(Position.CENTER, axis=.horizontal).render("hello"),
+        style.text_alignment(Position.center, axis=.horizontal).render("hello"),
         "  hello  ",
     )
 
     comptime height_style = style.height(3)
     testing.assert_equal(
-        height_style.text_alignment(Position.LEFT, Position.TOP).render("hello"),
+        height_style.text_alignment(Position.left, Position.top).render("hello"),
         "hello    \n         \n         ",
     )
     testing.assert_equal(
-        height_style.text_alignment(Position.LEFT, Position.BOTTOM).render("hello"),
+        height_style.text_alignment(Position.left, Position.bottom).render("hello"),
         "         \n         \nhello    ",
     )
     testing.assert_equal(
-        height_style.text_alignment(Position.LEFT, Position.CENTER).render("hello"),
+        height_style.text_alignment(Position.left, Position.center).render("hello"),
         "         \nhello    \n         ",
     )
 
@@ -409,12 +410,12 @@ def test_unset_background() raises:
 
 
 def test_border() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS)
+    comptime style = ansi_style.border(mog.Border.plus)
     testing.assert_equal(style.render("hello"), "+++++++\n+hello+\n+++++++")
 
 
 def test_border_top() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS).border_side_rendering(left=False, right=False, bottom=False)
+    comptime style = ansi_style.border(mog.Border.plus).border_side_rendering(left=False, right=False, bottom=False)
     testing.assert_equal(style.render("hello"), "+++++\nhello")
 
     # Turn on border top (flag has a value set), but then set it to False (flag has value set, value is False).
@@ -422,12 +423,12 @@ def test_border_top() raises:
 
 
 # def test_unset_border_top() raises:
-#     comptime style = ansi_style.border(mog.Border.PLUS, False, False, False, False).border_top().unset_border_top()
+#     comptime style = ansi_style.border(mog.Border.plus, False, False, False, False).border_top().unset_border_top()
 #     testing.assert_equal(style.render("hello"), "hello")
 
 
 def test_border_left() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS).border_side_rendering(top=False, right=False, bottom=False)
+    comptime style = ansi_style.border(mog.Border.plus).border_side_rendering(top=False, right=False, bottom=False)
     testing.assert_equal(style.render("hello"), "+hello")
 
     # Turn on border left (flag has a value set), but then set it to False (flag has value set, value is False).
@@ -435,12 +436,12 @@ def test_border_left() raises:
 
 
 # def test_unset_border_left() raises:
-#     comptime style = ansi_style.border(mog.Border.PLUS, False, False, False, False).border_left().unset_border_left()
+#     comptime style = ansi_style.border(mog.Border.plus, False, False, False, False).border_left().unset_border_left()
 #     testing.assert_equal(style.render("hello"), "hello")
 
 
 def test_border_right() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS).border_side_rendering(top=False, left=False, bottom=False)
+    comptime style = ansi_style.border(mog.Border.plus).border_side_rendering(top=False, left=False, bottom=False)
     testing.assert_equal(style.render("hello"), "hello+")
 
     # Turn on border right (flag has a value set), but then set it to False (flag has value set, value is False).
@@ -449,12 +450,12 @@ def test_border_right() raises:
 
 # TODO: All border unsets not working correctly! At least it seems like it. All sides set to false, then activating one and deactivating it makes all sides render!?
 # def test_unset_border_right() raises:
-#     comptime style = ansi_style.border(mog.Border.PLUS, False, False, False, False).border_right().unset_border_right()
+#     comptime style = ansi_style.border(mog.Border.plus, False, False, False, False).border_right().unset_border_right()
 #     testing.assert_equal(style.render("hello"), "hello")
 
 
 def test_border_bottom() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS).border_side_rendering(top=False, left=False, right=False)
+    comptime style = ansi_style.border(mog.Border.plus).border_side_rendering(top=False, left=False, right=False)
     testing.assert_equal(style.render("hello"), "hello\n+++++")
 
     # Turn on border bottom (flag has a value set), but then set it to False (flag has value set, value is False).
@@ -462,12 +463,12 @@ def test_border_bottom() raises:
 
 
 # def test_unset_border_bottom() raises:
-#     comptime style = ansi_style.border(mog.Border.PLUS, False, False, False, False).border_bottom().unset_border_bottom()
+#     comptime style = ansi_style.border(mog.Border.plus, False, False, False, False).border_bottom().unset_border_bottom()
 #     testing.assert_equal(style.render("hello"), "hello")
 
 
 def test_border_foreground() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS)
+    comptime style = ansi_style.border(mog.Border.plus)
 
     # One for all sides
     testing.assert_equal(
@@ -495,7 +496,7 @@ def test_border_foreground() raises:
 
 
 # def test_border_top_foreground() raises:
-#     testing.assert_equal(ansi_style.border(mog.Border.PLUS).border_top_foreground(mog.Color(12)).render("hello"), "\x1b[94m+++++++\x1b[0m\n+hello+\n+++++++")
+#     testing.assert_equal(ansi_style.border(mog.Border.plus).border_top_foreground(mog.Color(12)).render("hello"), "\x1b[94m+++++++\x1b[0m\n+hello+\n+++++++")
 
 
 # def test_unset_border_top_foreground() raises:
@@ -503,7 +504,7 @@ def test_border_foreground() raises:
 
 
 # def test_border_left_foreground() raises:
-#     testing.assert_equal(ansi_style.border(mog.Border.PLUS).border_left_foreground(mog.Color(12)).render("hello"), "+++++++\n\x1b[94m+\x1b[0mhello+\n+++++++")
+#     testing.assert_equal(ansi_style.border(mog.Border.plus).border_left_foreground(mog.Color(12)).render("hello"), "+++++++\n\x1b[94m+\x1b[0mhello+\n+++++++")
 
 
 # def test_unset_border_left_foreground() raises:
@@ -511,7 +512,7 @@ def test_border_foreground() raises:
 
 
 # def test_border_right_foreground() raises:
-#     testing.assert_equal(ansi_style.border(mog.Border.PLUS).border_right_foreground(mog.Color(12)).render("hello"), "+++++++\n+hello\x1b[94m+\x1b[0m\n+++++++")
+#     testing.assert_equal(ansi_style.border(mog.Border.plus).border_right_foreground(mog.Color(12)).render("hello"), "+++++++\n+hello\x1b[94m+\x1b[0m\n+++++++")
 
 
 # def test_unset_border_right_foreground() raises:
@@ -519,7 +520,7 @@ def test_border_foreground() raises:
 
 
 # def test_border_bottom_foreground() raises:
-#     testing.assert_equal(ansi_style.border(mog.Border.PLUS).border_bottom_foreground(mog.Color(12)).render("hello"), "+++++++\n+hello+\n\x1b[94m+++++++\x1b[0m")
+#     testing.assert_equal(ansi_style.border(mog.Border.plus).border_bottom_foreground(mog.Color(12)).render("hello"), "+++++++\n+hello+\n\x1b[94m+++++++\x1b[0m")
 
 
 # def test_unset_border_bottom_foreground() raises:
@@ -527,7 +528,7 @@ def test_border_foreground() raises:
 
 
 def test_border_background() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS)
+    comptime style = ansi_style.border(mog.Border.plus)
 
     # One for all sides
     testing.assert_equal(
@@ -555,7 +556,7 @@ def test_border_background() raises:
 
 
 def test_border_top_background() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS).border_top_background(mog.Color(12))
+    comptime style = ansi_style.border(mog.Border.plus).border_top_background(mog.Color(12))
     testing.assert_equal(style.render("hello"), "\x1b[104m+++++++\x1b[0m\n+hello+\n+++++++")
 
 
@@ -564,7 +565,7 @@ def test_unset_border_top_background() raises:
 
 
 def test_border_left_background() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS).border_left_background(mog.Color(12))
+    comptime style = ansi_style.border(mog.Border.plus).border_left_background(mog.Color(12))
     testing.assert_equal(style.render("hello"), "+++++++\n\x1b[104m+\x1b[0mhello+\n+++++++")
 
 
@@ -573,7 +574,7 @@ def test_unset_border_left_background() raises:
 
 
 def test_border_right_background() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS).border_right_background(mog.Color(12))
+    comptime style = ansi_style.border(mog.Border.plus).border_right_background(mog.Color(12))
     testing.assert_equal(style.render("hello"), "+++++++\n+hello\x1b[104m+\x1b[0m\n+++++++")
 
 
@@ -582,7 +583,7 @@ def test_unset_border_right_background() raises:
 
 
 def test_border_bottom_background() raises:
-    comptime style = ansi_style.border(mog.Border.PLUS).border_bottom_background(mog.Color(12))
+    comptime style = ansi_style.border(mog.Border.plus).border_bottom_background(mog.Color(12))
     testing.assert_equal(style.render("hello"), "+++++++\n+hello+\n\x1b[104m+++++++\x1b[0m")
 
 
@@ -594,7 +595,7 @@ def test_padding() raises:
     """Test padding on all sides, top/bottom and left/right, top, left/right, bottom, and all sides.
     Note: padding is applied inside of the text area. As opposed to margin which is applied outside the text area.
     """
-    comptime border_style = ansi_style.border(mog.Border.PLUS)
+    comptime border_style = ansi_style.border(mog.Border.plus)
 
     # Padding on all sides
     testing.assert_equal(ansi_style.padding(1).render("hello"), "       \n hello \n       ")
@@ -629,7 +630,7 @@ def test_padding() raises:
 
 
 # def test_padding_top() raises:
-#     comptime border_style = ansi_style.border(mog.Border.PLUS)
+#     comptime border_style = ansi_style.border(mog.Border.plus)
 #     testing.assert_equal(ansi_style.padding_top(1).render("hello"), "     \nhello")
 #     testing.assert_equal(border_style.padding_top(1).render("hello"), "+++++++\n+     +\n+hello+\n+++++++")
 
@@ -639,7 +640,7 @@ def test_padding() raises:
 
 
 # def test_padding_left() raises:
-#     comptime border_style = ansi_style.border(mog.Border.PLUS)
+#     comptime border_style = ansi_style.border(mog.Border.plus)
 #     testing.assert_equal(ansi_style.padding_left(1).render("hello"), " hello")
 #     testing.assert_equal(border_style.padding_left(1).render("hello"), "++++++++\n+ hello+\n++++++++")
 
@@ -649,7 +650,7 @@ def test_padding() raises:
 
 
 # def test_padding_right() raises:
-#     comptime border_style = ansi_style.border(mog.Border.PLUS)
+#     comptime border_style = ansi_style.border(mog.Border.plus)
 #     testing.assert_equal(ansi_style.padding_right(1).render("hello"), "hello ")
 #     testing.assert_equal(border_style.padding_right(1).render("hello"), "++++++++\n+hello +\n++++++++")
 
@@ -659,7 +660,7 @@ def test_padding() raises:
 
 
 # def test_padding_bottom() raises:
-#     comptime border_style = ansi_style.border(mog.Border.PLUS)
+#     comptime border_style = ansi_style.border(mog.Border.plus)
 #     testing.assert_equal(ansi_style.padding_bottom(1).render("hello"), "hello\n     ")
 #     testing.assert_equal(border_style.padding_bottom(1).render("hello"), "+++++++\n+hello+\n+     +\n+++++++")
 
@@ -672,7 +673,7 @@ def test_margin() raises:
     """Test margin on all sides, top/bottom and left/right, top, left/right, bottom, and all sides.
     Note: margins are applied outside of the text area. As opposed to padding which is applied inside the text area.
     """
-    comptime border_style = ansi_style.border(mog.Border.PLUS)
+    comptime border_style = ansi_style.border(mog.Border.plus)
 
     # Margin on all sides
     testing.assert_equal(ansi_style.margin(1).render("hello"), "       \n hello \n       ")
@@ -707,7 +708,7 @@ def test_margin() raises:
 
 
 # def test_margin_top() raises:
-#     comptime border_style = ansi_style.border(mog.Border.PLUS)
+#     comptime border_style = ansi_style.border(mog.Border.plus)
 #     testing.assert_equal(ansi_style.margin_top(1).render("hello"), "     \nhello")
 #     testing.assert_equal(border_style.margin_top(1).render("hello"), "       \n+++++++\n+hello+\n+++++++")
 
@@ -717,7 +718,7 @@ def test_margin() raises:
 
 
 # def test_margin_left() raises:
-#     comptime border_style = ansi_style.border(mog.Border.PLUS)
+#     comptime border_style = ansi_style.border(mog.Border.plus)
 #     testing.assert_equal(ansi_style.margin_left(1).render("hello"), " hello")
 #     testing.assert_equal(border_style.margin_left(1).render("hello"), " +++++++\n +hello+\n +++++++")
 
@@ -727,7 +728,7 @@ def test_margin() raises:
 
 
 # def test_margin_right() raises:
-#     comptime border_style = ansi_style.border(mog.Border.PLUS)
+#     comptime border_style = ansi_style.border(mog.Border.plus)
 #     testing.assert_equal(ansi_style.margin_right(1).render("hello"), "hello ")
 #     testing.assert_equal(border_style.margin_right(1).render("hello"), "+++++++ \n+hello+ \n+++++++ ")
 
@@ -737,7 +738,7 @@ def test_margin() raises:
 
 
 # def test_margin_bottom() raises:
-#     comptime border_style = ansi_style.border(mog.Border.PLUS)
+#     comptime border_style = ansi_style.border(mog.Border.plus)
 #     testing.assert_equal(ansi_style.margin_bottom(1).render("hello"), "hello\n     ")
 #     testing.assert_equal(border_style.margin_bottom(1).render("hello"), "+++++++\n+hello+\n+++++++\n       ")
 
@@ -772,7 +773,7 @@ def test_apply_border() raises:
     testing.assert_equal(_apply_border(ansi_style, "hello"), "hello")
 
     # Standard pathway for applying a border with no other styling.
-    comptime border_style = ansi_style.border(mog.Border.PLUS)
+    comptime border_style = ansi_style.border(mog.Border.plus)
     testing.assert_equal(_apply_border(border_style, "hello"), "+++++++\n+hello+\n+++++++")
 
     # Render with individual border sides disabled.
@@ -794,7 +795,7 @@ def test_apply_border() raises:
     )
 
     # If the border sides are set, but the character used is an empty string "", then it should be replaced with a whitespace " ".
-    # testing.assert_equal(ansi_style.border(mog.Border.EMPTY).unset_border_top().unset_border_bottom()._apply_border("hello"), " hello ")
+    # testing.assert_equal(ansi_style.border(mog.Border.empty).unset_border_top().unset_border_bottom()._apply_border("hello"), " hello ")
 
 
 # def test_apply_margin() raises:
@@ -859,7 +860,7 @@ def test_render_without_border() raises:
     """A style with no border renders identically to one that never consults a border."""
     testing.assert_equal(mog.Style().render("hello"), "hello")
     testing.assert_equal(mog.Style().width(7).render("hello"), "hello  ")
-    testing.assert_equal(mog.Style().border(mog.Border.EMPTY).render("hello"), "hello")
+    testing.assert_equal(mog.Style().border(mog.Border.empty).render("hello"), "hello")
 
 
 def test_affects_layout_false_for_appearance_only() raises:
@@ -880,7 +881,7 @@ def test_affects_layout_true_for_geometry() raises:
     testing.assert_true(mog.Style().padding(1).affects_layout())
     testing.assert_true(mog.Style().padding(left=1).affects_layout())
     testing.assert_true(mog.Style().margin(1).affects_layout())
-    testing.assert_true(mog.Style().border(mog.Border.ROUNDED).affects_layout())
+    testing.assert_true(mog.Style().border(mog.Border.rounded).affects_layout())
     testing.assert_true(mog.Style().inline().affects_layout())
     testing.assert_true(mog.Style(value="prefix").affects_layout())
 
@@ -955,4 +956,4 @@ def test_setting_a_rule_false_marks_it_as_set() raises:
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

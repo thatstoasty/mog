@@ -2,6 +2,7 @@ from std import testing
 from std.testing import TestSuite
 import mog
 from mog.table import Table, Data
+from harness import run_suite
 
 
 def test_table_render() raises:
@@ -104,4 +105,4 @@ def test_table_style_function_appearance_only() raises:
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

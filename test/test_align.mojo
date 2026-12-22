@@ -2,6 +2,7 @@ import mist
 from std import testing
 from std.testing import TestSuite
 from mog.align import align_text_horizontal, align_text_vertical
+from harness import run_suite
 
 from mog import Position
 
@@ -12,11 +13,11 @@ comptime style = mist.Style(mist.Profile.ansi)
 
 
 def test_centered_align_text_horizontal() raises:
-    testing.assert_equal(align_text_horizontal(text, Position.CENTER, 10, style), "  hello   ")
+    testing.assert_equal(align_text_horizontal(text, Position.center, 10, style), "  hello   ")
 
     # Multi line alignment
     testing.assert_equal(
-        align_text_horizontal(multiline_text, Position.CENTER, 10, style),
+        align_text_horizontal(multiline_text, Position.center, 10, style),
         "  hello   \n  hello   \n  hello   ",
     )
 
@@ -24,13 +25,13 @@ def test_centered_align_text_horizontal() raises:
 def test_styled_centered_align_text_horizontal() raises:
     var style = mist.Style(mist.Profile.ansi).background(0xFFFFFF)
     testing.assert_equal(
-        align_text_horizontal(text, Position.CENTER, 10, style),
+        align_text_horizontal(text, Position.center, 10, style),
         "\x1b[107m  \x1b[0mhello\x1b[107m   \x1b[0m",
     )
 
     # Multi line alignment
     testing.assert_equal(
-        align_text_horizontal(multiline_text, Position.CENTER, 10, style),
+        align_text_horizontal(multiline_text, Position.center, 10, style),
         (
             "\x1b[107m  \x1b[0mhello\x1b[107m   \x1b[0m\n\x1b[107m "
             " \x1b[0mhello\x1b[107m   \x1b[0m\n\x1b[107m  \x1b[0mhello\x1b[107m"
@@ -40,11 +41,11 @@ def test_styled_centered_align_text_horizontal() raises:
 
 
 def test_left_align_text_horizontal() raises:
-    testing.assert_equal(align_text_horizontal(text, Position.LEFT, 10, style), "hello     ")
+    testing.assert_equal(align_text_horizontal(text, Position.left, 10, style), "hello     ")
 
     # Multi line alignment
     testing.assert_equal(
-        align_text_horizontal(multiline_text, Position.LEFT, 10, style),
+        align_text_horizontal(multiline_text, Position.left, 10, style),
         "hello     \nhello     \nhello     ",
     )
 
@@ -52,23 +53,23 @@ def test_left_align_text_horizontal() raises:
 def test_styled_left_align_text_horizontal() raises:
     var style = mist.Style(mist.Profile.ansi).background(0xFFFFFF)
     testing.assert_equal(
-        align_text_horizontal(text, Position.LEFT, 10, style),
+        align_text_horizontal(text, Position.left, 10, style),
         "hello\x1b[107m     \x1b[0m",
     )
 
     # Multi line alignment
     testing.assert_equal(
-        align_text_horizontal(multiline_text, Position.LEFT, 10, style),
+        align_text_horizontal(multiline_text, Position.left, 10, style),
         "hello\x1b[107m     \x1b[0m\nhello\x1b[107m     \x1b[0m\nhello\x1b[107m     \x1b[0m",
     )
 
 
 def test_right_align_text_horizontal() raises:
-    testing.assert_equal(align_text_horizontal(text, Position.RIGHT, 10, style), "     hello")
+    testing.assert_equal(align_text_horizontal(text, Position.right, 10, style), "     hello")
 
     # Multi line alignment
     testing.assert_equal(
-        align_text_horizontal(multiline_text, Position.LEFT, 10, style),
+        align_text_horizontal(multiline_text, Position.left, 10, style),
         "hello     \nhello     \nhello     ",
     )
 
@@ -76,13 +77,13 @@ def test_right_align_text_horizontal() raises:
 def test_styled_right_align_text_horizontal() raises:
     var style = mist.Style(mist.Profile.ansi).background(0xFFFFFF)
     testing.assert_equal(
-        align_text_horizontal(text, Position.RIGHT, 10, style),
+        align_text_horizontal(text, Position.right, 10, style),
         "\x1b[107m     \x1b[0mhello",
     )
 
     # Multi line alignment
     testing.assert_equal(
-        align_text_horizontal(multiline_text, Position.RIGHT, 10, style),
+        align_text_horizontal(multiline_text, Position.right, 10, style),
         "\x1b[107m     \x1b[0mhello\n\x1b[107m     \x1b[0mhello\n\x1b[107m     \x1b[0mhello",
     )
 
@@ -90,30 +91,30 @@ def test_styled_right_align_text_horizontal() raises:
 def test_empty_align_text_horizontal() raises:
     """Test that a padded string is returned if the text is empty."""
     var bg_style = mist.Style(mist.Profile.ansi).background(0xFFFFFF)
-    testing.assert_equal(align_text_horizontal("", Position.LEFT, 10, style), "          ")
-    testing.assert_equal(align_text_horizontal("", Position.RIGHT, 10, style), "          ")
-    testing.assert_equal(align_text_horizontal("", Position.CENTER, 10, style), "          ")
+    testing.assert_equal(align_text_horizontal("", Position.left, 10, style), "          ")
+    testing.assert_equal(align_text_horizontal("", Position.right, 10, style), "          ")
+    testing.assert_equal(align_text_horizontal("", Position.center, 10, style), "          ")
     testing.assert_equal(
-        align_text_horizontal("", Position.LEFT, 10, bg_style),
+        align_text_horizontal("", Position.left, 10, bg_style),
         "\x1b[107m          \x1b[0m",
     )
 
 
 def test_centered_align_text_vertical() raises:
-    testing.assert_equal(align_text_vertical(text, Position.CENTER, 3), "\nhello\n")
+    testing.assert_equal(align_text_vertical(text, Position.center, 3), "\nhello\n")
 
 
 def test_top_align_text_vertical() raises:
-    testing.assert_equal(align_text_vertical(text, Position.TOP, 3), "hello\n\n")
+    testing.assert_equal(align_text_vertical(text, Position.top, 3), "hello\n\n")
 
 
 def test_bottom_align_text_vertical() raises:
-    testing.assert_equal(align_text_vertical(text, Position.BOTTOM, 5), "\n\n\n\nhello")
+    testing.assert_equal(align_text_vertical(text, Position.bottom, 5), "\n\n\n\nhello")
 
 
 def test_tall_text_align_text_vertical() raises:
     """Test that the original text is returned if the text is taller than the height."""
-    testing.assert_equal(align_text_vertical(multiline_text, Position.CENTER, 1), multiline_text)
+    testing.assert_equal(align_text_vertical(multiline_text, Position.center, 1), multiline_text)
 
 
 def test_fractional_align_text_horizontal() raises:
@@ -125,11 +126,11 @@ def test_fractional_align_text_horizontal() raises:
     # The named constants are the endpoints of that same split.
     testing.assert_equal(
         align_text_horizontal(text, Position(0.0), 10, style),
-        align_text_horizontal(text, Position.LEFT, 10, style),
+        align_text_horizontal(text, Position.left, 10, style),
     )
     testing.assert_equal(
         align_text_horizontal(text, Position(1.0), 10, style),
-        align_text_horizontal(text, Position.RIGHT, 10, style),
+        align_text_horizontal(text, Position.right, 10, style),
     )
 
 
@@ -148,12 +149,12 @@ def test_fractional_align_text_vertical() raises:
 
     # The named constants are the endpoints of that same split.
     testing.assert_equal(
-        align_text_vertical(text, Position(0.0), 5), align_text_vertical(text, Position.TOP, 5)
+        align_text_vertical(text, Position(0.0), 5), align_text_vertical(text, Position.top, 5)
     )
     testing.assert_equal(
-        align_text_vertical(text, Position(1.0), 5), align_text_vertical(text, Position.BOTTOM, 5)
+        align_text_vertical(text, Position(1.0), 5), align_text_vertical(text, Position.bottom, 5)
     )
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

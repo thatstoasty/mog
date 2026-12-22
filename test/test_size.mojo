@@ -1,6 +1,7 @@
 from std import testing
 from std.testing import TestSuite
 from mog.size import get_dimensions, get_height, get_width
+from harness import run_suite
 
 
 comptime test_string = "This\nis\na\ntest\nstring"
@@ -21,4 +22,4 @@ def test_get_size() raises:
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

@@ -2,7 +2,7 @@
 from std import math
 
 from mist.transform.ansi import printable_rune_width
-from mog._extensions import get_widest_line, DEFAULT_BUFFER_SIZE, NEWLINE, WHITESPACE
+from mog._extensions import get_widest_line, buffer_size, newline, whitespace
 from mog._properties import Axis
 from mog.position import Position
 
@@ -27,21 +27,21 @@ def _merge_lines[origin: ImmOrigin, //](
     Returns:
         The merged string.
     """
-    var result = String(capacity_bytes=DEFAULT_BUFFER_SIZE)
+    var result = String(capacity_bytes=buffer_size)
     for i in range(max_height):
         for j in range(len(blocks)):
             var block_height = len(blocks[j])
             var offset = Int(Float64(max_height - block_height) * pos.value)
             var line_idx = i - offset
             if line_idx < 0 or line_idx >= block_height:
-                result.write(WHITESPACE * Int(max_widths[j]))
+                result.write(whitespace * Int(max_widths[j]))
             else:
                 ref line = blocks[j][line_idx]
                 result.write(line)
-                result.write(WHITESPACE * Int(max_widths[j] - printable_rune_width(line)))
+                result.write(whitespace * Int(max_widths[j] - printable_rune_width(line)))
 
         if i < max_height - 1:
-            result.write(NEWLINE)
+            result.write(newline)
 
     return result^
 
@@ -68,7 +68,7 @@ def join_horizontal(pos: Position, var *strs: String) -> String:
         var text = mog.join_horizontal(0.2, block_a, block_b)
 
         # Join on the top edge
-        text = mog.join_horizontal(Position.TOP, block_a, block_b)
+        text = mog.join_horizontal(Position.top, block_a, block_b)
     ```
 
     Args:
@@ -79,14 +79,19 @@ def join_horizontal(pos: Position, var *strs: String) -> String:
         The joined string.
     """
     var str_count = len(strs)
-    if str_count== 0:
+    if str_count == 0:
         return ""
     elif str_count == 1:
         return String(strs[0])
 
     # Spans over a variadic's elements are invalidated when the loop that takes them ends, so
     # the lines cannot borrow from the arguments. Own the text and share the `List` overload.
-    var owned: List[String] = [String(s) for s in strs]
+    var owned = List[String](capacity=str_count)
+
+    def transfer(idx: Int, var elt: String) {mut owned}:
+        owned.append(elt^)
+
+    strs^.consume_elements(transfer)
     return join_horizontal(pos, owned)
 
 
@@ -112,7 +117,7 @@ def join_horizontal(pos: Position, strs: List[String]) -> String:
         var text = mog.join_horizontal(0.2, [block_a, block_b])
 
         # Join on the top edge
-        text = mog.join_horizontal(Position.TOP, [block_a, block_b])
+        text = mog.join_horizontal(Position.top, [block_a, block_b])
     ```
 
     Args:
@@ -136,7 +141,7 @@ def join_horizontal(pos: Position, strs: List[String]) -> String:
     # Lines are slices of `whole`, which borrows from `strs`, rather than owned
     # copies. Taking the element type from `split` keeps the origin from having to
     # be named.
-    comptime Lines = type_of(whole[0].split(NEWLINE))
+    comptime Lines = type_of(whole[0].split(newline))
     var blocks = List[Lines](capacity=str_count)
 
     # Max line widths for the above text blocks
@@ -145,7 +150,7 @@ def join_horizontal(pos: Position, strs: List[String]) -> String:
 
     # Break text blocks into lines and get max widths for each text block
     for i in range(str_count):
-        var lines = whole[i].split(NEWLINE)
+        var lines = whole[i].split(newline)
         var widest = get_widest_line(lines)
         var line_length = len(lines)
         blocks.append(lines^)
@@ -172,16 +177,16 @@ def _merge_blocks_vertically[origin: ImmOrigin, //](
     Returns:
         The merged string.
     """
-    var result = String(capacity_bytes=DEFAULT_BUFFER_SIZE)
+    var result = String(capacity_bytes=buffer_size)
     for i in range(len(blocks)):
         for j in range(len(blocks[i])):
             # blocks[i][j] is equivalent to a line
             var w = max_width - printable_rune_width(blocks[i][j])
 
-            if pos == Position.LEFT:
-                result.write(blocks[i][j], WHITESPACE * Int(w))
-            elif pos == Position.RIGHT:
-                result.write(WHITESPACE * Int(w), blocks[i][j])
+            if pos == Position.left:
+                result.write(blocks[i][j], whitespace * Int(w))
+            elif pos == Position.right:
+                result.write(whitespace * Int(w), blocks[i][j])
             else:
                 if w < 1:
                     result.write(blocks[i][j])
@@ -190,7 +195,7 @@ def _merge_blocks_vertically[origin: ImmOrigin, //](
                     var right = w - split
                     var left = w - right
 
-                    result.write(WHITESPACE * Int(left), blocks[i][j], WHITESPACE * Int(right))
+                    result.write(whitespace * Int(left), blocks[i][j], whitespace * Int(right))
 
             if not (i == len(blocks) - 1 and j == len(blocks[i]) - 1):
                 result.write("\n")
@@ -205,7 +210,7 @@ def join_vertical(pos: Position, var *strs: String) -> String:
     the right.
 
     If you just want to align to the left, right or center you may as well just
-    use the helper constants `Position.LEFT`, `Position.CENTER`, and `Position.RIGHT`.
+    use the helper constants `Position.left`, `Position.center`, and `Position.right`.
 
     #### Examples:
     ```mojo
@@ -220,7 +225,7 @@ def join_vertical(pos: Position, var *strs: String) -> String:
         var text = mog.join_vertical(0.2, block_a, block_b)
 
         # Join on the right edge
-        text = mog.join_vertical(Position.RIGHT, block_a, block_b)
+        text = mog.join_vertical(Position.right, block_a, block_b)
     ```
 
     Args:
@@ -238,7 +243,12 @@ def join_vertical(pos: Position, var *strs: String) -> String:
 
     # Spans over a variadic's elements are invalidated when the loop that takes them ends, so
     # the lines cannot borrow from the arguments. Own the text and share the `List` overload.
-    var owned: List[String] = [String(s) for s in strs]
+    var owned = List[String](capacity=str_count)
+
+    def transfer(idx: Int, var elt: String) {mut owned}:
+        owned.append(elt^)
+
+    strs^.consume_elements(transfer)
     return join_vertical(pos, owned)
 
 
@@ -249,7 +259,7 @@ def join_vertical(pos: Position, strs: List[String]) -> String:
     the right.
 
     If you just want to align to the left, right or center you may as well just
-    use the helper constants `Position.LEFT`, `Position.CENTER`, and `Position.RIGHT`.
+    use the helper constants `Position.left`, `Position.center`, and `Position.right`.
 
     #### Examples:
     ```mojo
@@ -264,7 +274,7 @@ def join_vertical(pos: Position, strs: List[String]) -> String:
         var text = mog.join_vertical(0.2, [block_a, block_b])
 
         # Join on the right edge
-        text = mog.join_vertical(Position.RIGHT, [block_a, block_b])
+        text = mog.join_vertical(Position.right, [block_a, block_b])
     ```
 
     Args:
@@ -285,13 +295,13 @@ def join_vertical(pos: Position, strs: List[String]) -> String:
     var whole = [StringSpan(s) for s in strs]
 
     # Lines are slices of `whole` rather than owned copies.
-    comptime Lines = type_of(whole[0].split(NEWLINE))
+    comptime Lines = type_of(whole[0].split(newline))
     var blocks = List[Lines](capacity=str_count)
 
     # Max line widths for the above text blocks
     var max_width: UInt = 0
     for i in range(str_count):
-        var lines = whole[i].split(NEWLINE)
+        var lines = whole[i].split(newline)
         var widest = get_widest_line(lines)
         blocks.append(lines^)
         if widest > max_width:

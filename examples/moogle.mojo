@@ -6,7 +6,7 @@ def render_pixels(style: mog.Style, width: Int) -> String:
     return style.render("  " * width)
 
 
-comptime NEWLINE = ord("\n")
+comptime newline = ord("\n")
 comptime NAME = """          .         .                                             
          ,8.       ,8.           ,o888888o.         ,o888888o.    
         ,888.     ,888.       . 8888     `88.      8888     `88.  
@@ -36,16 +36,16 @@ def main():
 
     # # line by line painting
     # # 1
-    # builder.write(render_pixels(BACKGROUND, 6), render_pixels(BORDER, 1), render_pixels(BACKGROUND, 9), NEWLINE)
+    # builder.write(render_pixels(BACKGROUND, 6), render_pixels(BORDER, 1), render_pixels(BACKGROUND, 9), newline)
 
     # # 2
-    # builder.write(render_pixels(BACKGROUND, 5), render_pixels(BORDER, 1), render_pixels(WING, 1), render_pixels(BORDER, 1), render_pixels(BACKGROUND, 8), NEWLINE)
+    # builder.write(render_pixels(BACKGROUND, 5), render_pixels(BORDER, 1), render_pixels(WING, 1), render_pixels(BORDER, 1), render_pixels(BACKGROUND, 8), newline)
 
     # # 3
-    # builder.write(render_pixels(BACKGROUND, 6), render_pixels(BORDER, 1), render_pixels(BACKGROUND, 1), render_pixels(BORDER, 1), render_pixels(BACKGROUND, 7), NEWLINE)
+    # builder.write(render_pixels(BACKGROUND, 6), render_pixels(BORDER, 1), render_pixels(BACKGROUND, 1), render_pixels(BORDER, 1), render_pixels(BACKGROUND, 7), newline)
 
     # # 4
-    # builder.write(render_pixels(BACKGROUND, 3), render_pixels(BORDER, 2), render_pixels(BACKGROUND, 3), render_pixels(BORDER, 1), render_pixels(BACKGROUND, 2), render_pixels(BORDER, 2), render_pixels(BACKGROUND, 3), NEWLINE)
+    # builder.write(render_pixels(BACKGROUND, 3), render_pixels(BORDER, 2), render_pixels(BACKGROUND, 3), render_pixels(BORDER, 1), render_pixels(BACKGROUND, 2), render_pixels(BORDER, 2), render_pixels(BACKGROUND, 3), newline)
 
     # # 5
     # builder.write(render_pixels(BACKGROUND, 2))
@@ -55,7 +55,7 @@ def main():
     # builder.write(render_pixels(SHADOW, 2))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 2))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 6
     # builder.write(render_pixels(BACKGROUND, 2))
@@ -69,7 +69,7 @@ def main():
     # builder.write(render_pixels(SHADOW, 1))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 2))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 7
     # builder.write(render_pixels(BACKGROUND, 2))
@@ -79,7 +79,7 @@ def main():
     # builder.write(render_pixels(SHADOW, 2))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 2))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 8
     # builder.write(render_pixels(BACKGROUND, 2))
@@ -89,7 +89,7 @@ def main():
     # builder.write(render_pixels(SHADOW, 1))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 2))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 9
     # builder.write(render_pixels(BACKGROUND, 2))
@@ -99,7 +99,7 @@ def main():
     # builder.write(render_pixels(SHADOW, 1))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 2))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 10
     # builder.write(render_pixels(BACKGROUND, 2))
@@ -109,7 +109,7 @@ def main():
     # builder.write(render_pixels(SHADOW, 1))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 2))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 11
     # builder.write(render_pixels(BACKGROUND, 2))
@@ -121,7 +121,7 @@ def main():
     # builder.write(render_pixels(SHADOW, 1))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 2))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 12
     # builder.write(render_pixels(BORDER, 3))
@@ -133,7 +133,7 @@ def main():
     # builder.write(render_pixels(BODY, 1))
     # builder.write(render_pixels(SHADOW, 1))
     # builder.write(render_pixels(BORDER, 3))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 13
     # builder.write(render_pixels(BORDER, 1))
@@ -149,7 +149,7 @@ def main():
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(WING, 1))
     # builder.write(render_pixels(BORDER, 1))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 14
     # builder.write(render_pixels(BORDER, 1))
@@ -163,7 +163,7 @@ def main():
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(WING, 1))
     # builder.write(render_pixels(BORDER, 1))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 15
     # builder.write(render_pixels(BORDER, 1))
@@ -177,7 +177,7 @@ def main():
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(WING, 2))
     # builder.write(render_pixels(BORDER, 1))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 15
     # builder.write(render_pixels(BORDER, 1))
@@ -187,7 +187,7 @@ def main():
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(WING, 1))
     # builder.write(render_pixels(BORDER, 1))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 15
     # builder.write(render_pixels(BACKGROUND, 1))
@@ -197,7 +197,7 @@ def main():
     # builder.write(render_pixels(SHADOW, 1))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 1))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 16
     # builder.write(render_pixels(BACKGROUND, 1))
@@ -209,7 +209,7 @@ def main():
     # builder.write(render_pixels(BODY, 1))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 1))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 17
     # builder.write(render_pixels(BACKGROUND, 1))
@@ -221,7 +221,7 @@ def main():
     # builder.write(render_pixels(SHADOW, 1))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 1))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 18
     # builder.write(render_pixels(BACKGROUND, 2))
@@ -233,7 +233,7 @@ def main():
     # builder.write(render_pixels(SHADOW, 1))
     # builder.write(render_pixels(BORDER, 2))
     # builder.write(render_pixels(BACKGROUND, 2))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 19
     # builder.write(render_pixels(BACKGROUND, 3))
@@ -243,13 +243,13 @@ def main():
     # builder.write(render_pixels(BODY, 3))
     # builder.write(render_pixels(BORDER, 1))
     # builder.write(render_pixels(BACKGROUND, 3))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # 20
     # builder.write(render_pixels(BACKGROUND, 2))
     # builder.write(render_pixels(BORDER, 12))
     # builder.write(render_pixels(BACKGROUND, 2))
-    # builder.write(NEWLINE)
+    # builder.write(newline)
 
     # # Name
     # var border_style = mog.Style().padding(2, 4)

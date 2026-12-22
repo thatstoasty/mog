@@ -2,6 +2,7 @@ from std import testing
 from std.testing import TestSuite
 
 from mog.table import Data
+from harness import run_suite
 
 
 def test_string_data_append() raises:
@@ -51,4 +52,4 @@ def test_string_data_iadd() raises:
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

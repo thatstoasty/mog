@@ -52,7 +52,6 @@ def run_benchmarks(mut m: Bench) raises:
 def capture_report(mut m: Bench) raises -> String:
     var os = Python.import_module("os")
     var sys_py = Python.import_module("sys")
-    var io = Python.import_module("io")
 
     # Create pipe
     var r_w = os.pipe()  # Returns (r, w) tuple

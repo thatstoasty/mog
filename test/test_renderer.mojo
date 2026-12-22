@@ -1,6 +1,7 @@
 from std import testing
 from std.testing import TestSuite
 from mog.renderer import Renderer
+from harness import run_suite
 
 import mog
 from mog import Profile
@@ -22,4 +23,4 @@ def test_has_dark_background() raises:
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())

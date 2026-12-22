@@ -10,7 +10,7 @@ from mog.size import get_height, get_width
 from mog.style import Style
 from mog.table.rows import Data
 from mog.table.util import largest, median, sum
-from mog._extensions import DEFAULT_BUFFER_SIZE, SMALL_BUFFER_SIZE, NEWLINE
+from mog._extensions import buffer_size, small_buffer_size, newline
 
 
 comptime StyleFn[columns: Int] where columns > 0 = def(data: Data[columns], row: UInt, col: UInt) thin -> Style
@@ -167,7 +167,7 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
         *,
         style_function: StyleFn[Self.columns] = default_styles[Self.columns],
         border_style: Optional[Style] = None,
-        border: Border = Border.ROUNDED,
+        border: Border = Border.rounded,
         border_top: Bool = True,
         border_bottom: Bool = True,
         border_left: Bool = True,
@@ -221,7 +221,7 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
         *,
         style_function: StyleFn[Self.columns] = default_styles[Self.columns],
         border_style: Optional[Style] = None,
-        border: Border = Border.ROUNDED,
+        border: Border = Border.rounded,
         border_top: Bool = True,
         border_bottom: Bool = True,
         border_left: Bool = True,
@@ -400,7 +400,7 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
         if header_offset == 0 and row_count == 0:
             return
 
-        var result = String(capacity_bytes=DEFAULT_BUFFER_SIZE)
+        var result = String(capacity_bytes=buffer_size)
 
         # Initialize the widths.
         var widths = Array[UInt, Self.columns](fill=0)
@@ -516,10 +516,10 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
                 width -= 1
 
         if self._border_top:
-            result.write(self._construct_top_border(widths), NEWLINE)
+            result.write(self._construct_top_border(widths), newline)
 
         if header_offset > 0:
-            result.write(self._construct_headers(widths, self._headers.value()), NEWLINE)
+            result.write(self._construct_headers(widths, self._headers.value()), newline)
 
         for row in range(self._offset, row_count):
             result.write(self._construct_row(row, widths, heights, self._headers))
@@ -558,7 +558,7 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
         debug_assert(lines_are_uniform, "table rows should all be rendered to the same width")
 
         if len(lines) > height:
-            writer.write(NEWLINE.join(lines[0:height]))
+            writer.write(newline.join(lines[0:height]))
         else:
             writer.write(result)
 
@@ -606,7 +606,7 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
         Returns:
             The constructed top border as a string.
         """
-        var result = String(capacity_bytes=SMALL_BUFFER_SIZE)
+        var result = String(capacity_bytes=small_buffer_size)
         if self._border_left:
             self._border_style.render(self._border.top_left, writer=result)
 
@@ -630,7 +630,7 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
         Returns:
             The constructed bottom border as a string.
         """
-        var result = String(capacity_bytes=SMALL_BUFFER_SIZE)
+        var result = String(capacity_bytes=small_buffer_size)
         if self._border_left:
             self._border_style.render(self._border.bottom_left, writer=result)
 
@@ -655,7 +655,7 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
         Returns:
             The constructed headers as a string.
         """
-        var result = String(capacity_bytes=SMALL_BUFFER_SIZE)
+        var result = String(capacity_bytes=small_buffer_size)
         if self._border_left:
             self._border_style.render(self._border.left, writer=result)
 
@@ -675,7 +675,7 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
             if self._border_right:
                 self._border_style.render(self._border.right, writer=result)
 
-            result.write(NEWLINE)
+            result.write(newline)
             if self._border_left:
                 self._border_style.render(self._border.middle_left, writer=result)
 
@@ -706,13 +706,13 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
         Returns:
             The constructed row as a string.
         """
-        var result = String(capacity_bytes=DEFAULT_BUFFER_SIZE)
+        var result = String(capacity_bytes=buffer_size)
 
         var header_offset = UInt(self._headers is not None)
         var height = heights[index + header_offset]
 
         var cells = List[String]()
-        var left = (self._border_style.render(self._border.left) + NEWLINE) * Int(height)
+        var left = (self._border_style.render(self._border.left) + newline) * Int(height)
         if self._border_left:
             cells.append(left)
 
@@ -738,14 +738,14 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
                     cells.append(left)
 
         if self._border_right:
-            cells.append((self._border_style.render(self._border.right) + NEWLINE) * Int(height))
+            cells.append((self._border_style.render(self._border.right) + newline) * Int(height))
 
         for i in range(len(cells)):
-            if cells[i].endswith(NEWLINE):
-                var trimmed = String(cells[i].removesuffix(NEWLINE))
+            if cells[i].endswith(newline):
+                var trimmed = String(cells[i].removesuffix(newline))
                 cells[i] = trimmed^
 
-        result.write(join_horizontal(Position.TOP, cells), NEWLINE)
+        result.write(join_horizontal(Position.top, cells), newline)
 
         if self._border_row and index < UInt(len(self.data)) - 1:
             result.write(self._border_style.render(self._border.middle_left))
@@ -755,6 +755,6 @@ struct Table[columns: Int](Copyable, Writable) where columns > 0:
                     if self._border_column:
                         result.write(self._border_style.render(self._border.middle))
 
-            result.write(self._border_style.render(self._border.middle_right), NEWLINE)
+            result.write(self._border_style.render(self._border.middle_right), newline)
 
         return result^

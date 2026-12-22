@@ -1,13 +1,14 @@
 import mist
 from mist.transform.ansi import printable_rune_width
+from std.sys.defines import get_defined_int
 
-comptime DEFAULT_BUFFER_SIZE = 1024
+comptime buffer_size = get_defined_int["MOG_BUFFER_SIZE", 1024]()
 """Default buffer size to use when creating new strings. This is used to avoid excessive reallocations."""
-comptime SMALL_BUFFER_SIZE = 128
+comptime small_buffer_size = get_defined_int["MOG_BUFFER_SIZE", 128]()
 """A smaller buffer size to use when creating new strings. This is used for small strings to avoid wasting memory."""
-comptime WHITESPACE = " "
+comptime whitespace = " "
 """A single space character used for padding and alignment."""
-comptime NEWLINE = "\n"
+comptime newline = "\n"
 """A single newline character used for line breaks."""
 
 
@@ -20,7 +21,7 @@ def get_lines[origin: ImmOrigin, //](text: StringSpan[origin]) -> Tuple[List[Str
     Returns:
         A tuple containing the lines and the width of the widest line.
     """
-    var lines = text.split(NEWLINE)
+    var lines = text.split(newline)
     var widest_line: UInt = 0
     for line in lines:
         var width = printable_rune_width(line)
@@ -86,7 +87,7 @@ def pad[origin: ImmOrigin, //](text: StringSpan[origin], n: Int, style: mist.Sty
     if n == 0:
         return String(text)
 
-    var spaces = style.render(WHITESPACE * abs(n))
+    var spaces = style.render(whitespace * abs(n))
     var result = String(capacity_bytes=Int(Float64(text.byte_length()) * 1.5))
     var lines = text.splitlines()
     for i in range(len(lines)):
@@ -96,7 +97,7 @@ def pad[origin: ImmOrigin, //](text: StringSpan[origin], n: Int, style: mist.Sty
             result.write(spaces, lines[i])
 
         if i != len(lines) - 1:
-            result.write(NEWLINE)
+            result.write(newline)
 
     return result^
 

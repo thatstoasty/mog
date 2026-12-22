@@ -4,6 +4,7 @@ from mog.whitespace import WhitespaceRenderer
 
 import mog
 from mog import Alignment, Position, Profile
+from harness import run_suite
 
 
 comptime ANSI_STYLE = mog.Style(Profile.ansi)
@@ -16,7 +17,7 @@ def test_with_whitespace_background() raises:
             "hello",
             10,
             3,
-            Alignment(horizontal=Position.RIGHT, vertical=Position.BOTTOM),
+            Alignment(horizontal=Position.right, vertical=Position.bottom),
         ),
         "\x1b[42m          \x1b[0m\n\x1b[42m          \x1b[0m\n\x1b[42m     \x1b[0mhello",
         "\x1b[42m     \x1b[0m",
@@ -29,7 +30,7 @@ def test_with_whitespace_foreground() raises:
             "hello",
             10,
             3,
-            Alignment(horizontal=Position.LEFT, vertical=Position.CENTER),
+            Alignment(horizontal=Position.left, vertical=Position.center),
         ),
         "\x1b[32m          \x1b[0m\nhello\x1b[32m     \x1b[0m\n\x1b[32m          \x1b[0m",
     )
@@ -41,7 +42,7 @@ def test_with_whitespace_chars() raises:
             "hello",
             10,
             3,
-            Alignment(horizontal=Position.CENTER, vertical=Position.CENTER),
+            Alignment(horizontal=Position.center, vertical=Position.center),
         ),
         "<><><><><>\n<>hello<><\n<><><><><>",
     )
@@ -53,7 +54,7 @@ def test_multiple_whitespace_options() raises:
             "hello",
             10,
             3,
-            Alignment(horizontal=Position.CENTER, vertical=Position.CENTER),
+            Alignment(horizontal=Position.center, vertical=Position.center),
         ),
         "\x1b[42m<><><><><>\x1b[0m\n\x1b[42m<>\x1b[0mhello\x1b[42m<><\x1b[0m\n\x1b[42m<><><><><>\x1b[0m",
     )
@@ -64,27 +65,27 @@ comptime TRUE_COLOR_RENDERER = WhitespaceRenderer(style=mog.Style(Profile.true_c
 
 def test_place_horizontal() raises:
     testing.assert_equal(
-        TRUE_COLOR_RENDERER.place_horizontal("Hello, World!", 18, Position.CENTER),
+        TRUE_COLOR_RENDERER.place_horizontal("Hello, World!", 18, Position.center),
         "  Hello, World!   ",
     )
 
     # Text longer than width, return same string
     testing.assert_equal(
-        TRUE_COLOR_RENDERER.place_horizontal("Hello, World!", 10, Position.CENTER),
+        TRUE_COLOR_RENDERER.place_horizontal("Hello, World!", 10, Position.center),
         "Hello, World!",
     )
 
 
 def test_place_horizontal_left() raises:
     testing.assert_equal(
-        TRUE_COLOR_RENDERER.place_horizontal("Hello, World!", 18, Position.LEFT),
+        TRUE_COLOR_RENDERER.place_horizontal("Hello, World!", 18, Position.left),
         "Hello, World!     ",
     )
 
 
 def test_place_horizontal_right() raises:
     testing.assert_equal(
-        TRUE_COLOR_RENDERER.place_horizontal("Hello, World!", 18, Position.RIGHT),
+        TRUE_COLOR_RENDERER.place_horizontal("Hello, World!", 18, Position.right),
         "     Hello, World!",
     )
 
@@ -104,27 +105,27 @@ def test_place_horizontal_fractional() raises:
 
 def test_place_vertical() raises:
     testing.assert_equal(
-        TRUE_COLOR_RENDERER.place_vertical("Hello, World!", 3, Position.CENTER),
+        TRUE_COLOR_RENDERER.place_vertical("Hello, World!", 3, Position.center),
         "             \nHello, World!\n             ",
     )
 
     # Text taller than height, return same string
     testing.assert_equal(
-        TRUE_COLOR_RENDERER.place_vertical("\nHello, World!\n", 1, Position.CENTER),
+        TRUE_COLOR_RENDERER.place_vertical("\nHello, World!\n", 1, Position.center),
         "\nHello, World!\n",
     )
 
 
 def test_place_vertical_top() raises:
     testing.assert_equal(
-        TRUE_COLOR_RENDERER.place_vertical("Hello, World!", 3, Position.TOP),
+        TRUE_COLOR_RENDERER.place_vertical("Hello, World!", 3, Position.top),
         "Hello, World!\n             \n             ",
     )
 
 
 def test_place_vertical_bottom() raises:
     testing.assert_equal(
-        TRUE_COLOR_RENDERER.place_vertical("Hello, World!", 3, Position.BOTTOM),
+        TRUE_COLOR_RENDERER.place_vertical("Hello, World!", 3, Position.bottom),
         "             \n             \nHello, World!",
     )
 
@@ -146,7 +147,7 @@ def test_place() raises:
             "Hello, World!",
             18,
             3,
-            Alignment(horizontal=Position.CENTER, vertical=Position.CENTER),
+            Alignment(horizontal=Position.center, vertical=Position.center),
         ),
         "                  \n  Hello, World!   \n                  ",
     )
@@ -157,7 +158,7 @@ def test_place() raises:
             "Hello, World!",
             18,
             1,
-            Alignment(horizontal=Position.CENTER, vertical=Position.CENTER),
+            Alignment(horizontal=Position.center, vertical=Position.center),
         ),
         "  Hello, World!   ",
     )
@@ -168,7 +169,7 @@ def test_place() raises:
             "Hello, World!",
             1,
             3,
-            Alignment(horizontal=Position.CENTER, vertical=Position.CENTER),
+            Alignment(horizontal=Position.center, vertical=Position.center),
         ),
         "             \nHello, World!\n             ",
     )
@@ -179,14 +180,14 @@ def test_place() raises:
             "Hello, World!",
             1,
             1,
-            Alignment(horizontal=Position.CENTER, vertical=Position.CENTER),
+            Alignment(horizontal=Position.center, vertical=Position.center),
         ),
         "Hello, World!",
     )
 
 
 def main() raises -> None:
-    TestSuite.discover_tests[__functions_in_module()]().run()
+    run_suite(TestSuite.discover_tests[__functions_in_module()]())
     # var suite = TestSuite()
     # suite.test[test_with_whitespace_background]()
     # suite^.run()

@@ -14,18 +14,22 @@ preview = ["pixi-build"]
 tests = "sh -c 'find test -name \"test_*.mojo\" -exec mojo -D ASSERT=all -I . {} \\;'"
 benchmarks = "mojo -D ASSERT=all -I . benchmarks/run.mojo --print-relative"
 examples = "sh -c 'find examples -name \"*.mojo\" -exec mojo -D ASSERT=all -I . {} \\;'"
-test_readme_examples = "python3 utils/test_readme_examples.py"
+test_readme_examples = "sh -c 'mkdir -p build && mojo build scripts/test_readme_examples.mojo -o build/test_readme_examples && ./build/test_readme_examples'"
 
 # Linting and Formatting
+[feature.lint.tasks]
 lint_docs = "mojo doc --Werror --diagnose-missing-doc-strings -o /dev/null ./mog"
-format = "mojo format mog test examples benchmarks --line-length 120"
+check_imports = "python3 scripts/check_unused_imports.py"
+mojo_format = "mojo format mog test examples benchmarks --line-length 120"
+sort_imports = "isort **/*.mojo -m 3 --line-length 120 --lines-after-imports 2 --trailing-comma"
+format = [{ task = "mojo_format" }, { task = "sort_imports" }]
 
 [package]
 name = "mog"
-version = "0.4.1"
+version = "0.4.2"
 
 [package.build]
-backend = { name = "pixi-build-mojo", version = "0.*" }
+backend = { name = "pixi-build-mojo", version = "0.2.*" }
 
 [dependencies]
 mojo = ">=1.3.0,<1.4.0"
@@ -41,3 +45,10 @@ mojo-compiler = ">=1.3.0,<1.4.0"
 [package.run-dependencies]
 mojo-compiler = ">=1.3.0,<1.4.0"
 mist = { git = "https://github.com/thatstoasty/mist.git", tag = "v0.4.1" }
+
+[feature.lint.dependencies]
+isort = ">=8.0.1,<9"
+
+[environments]
+default = { solve-group = "default" }
+lint = { features = ["lint"], solve-group = "default" }

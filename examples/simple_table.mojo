@@ -12,7 +12,7 @@ from mog.table.table import default_styles
 
 def dummy_style_func[columns: Int](data: Data[columns], row: UInt, col: UInt) -> Style
     where columns > 0:
-    var style = mog.Style(alignment=Alignment(Position.CENTER), padding=Padding(1, 0))
+    var style = mog.Style(alignment=Alignment(Position.center), padding=Padding(1, 0))
     if row == 0:
         return style.foreground(mog.Color(0xC9A0DC))
     elif row % 2 == 0:
@@ -30,7 +30,7 @@ def main():
 
     var table = Table(
         style_function=dummy_style_func[data.columns],
-        border=Border.ROUNDED,
+        border=Border.rounded,
         border_style=border_style,
         border_bottom=True,
         border_column=True,

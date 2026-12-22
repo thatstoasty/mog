@@ -69,7 +69,7 @@ def build_tabs() -> String:
     var tab_gap = tab_style.border_side_rendering(top=False, right=False, bottom=True, left=False)
 
     var row = join_horizontal(
-        Position.TOP,
+        Position.top,
         active_tab.render("Mog"),
         tab_style.render("Gojo"),
         tab_style.render("Lightbug"),
@@ -80,7 +80,7 @@ def build_tabs() -> String:
     # the budget would wrap to a huge gap and try to allocate it. Compare first instead.
     var row_width = UInt(get_width(row)) + 2
     var gap = tab_gap.render(" " * Int(width - row_width if width > row_width else 0))
-    return join_horizontal(Position.BOTTOM, row, gap)
+    return join_horizontal(Position.bottom, row, gap)
 
 
 def build_description() -> String:
@@ -108,24 +108,24 @@ def build_description() -> String:
     var url = mog.Style(foreground=special)
     var desc_style = mog.Style(margin=Margin(top=1))
     var info_style = (
-        mog.Style(border=Border.NORMAL)
+        mog.Style(border=Border.normal)
         .border_side_rendering(right=False, bottom=False, left=False)
         .border_foreground(subtle)
     )
 
     var description = join_vertical(
-        Position.LEFT,
+        Position.left,
         desc_style.render("Style Definitions for Nice Terminal Layouts.\nInspired by charmbracelet/lipgloss"),
         info_style.render("From Mikhail", divider, url.render("https://github.com/thatstoasty/mog")),
     )
-    return join_horizontal(Position.TOP, title, description)
+    return join_horizontal(Position.top, title, description)
 
 
 def build_dialog_box() -> String:
     var dialog_box_style = mog.Style(
-        border=Border.ROUNDED,
+        border=Border.rounded,
         padding=Padding(top=1, right=1, left=1),
-        alignment=Alignment(Position.CENTER),
+        alignment=Alignment(Position.center),
     ).border_foreground(mog.Color(0xFF713C))
 
     var button_style = mog.Style(
@@ -145,16 +145,16 @@ def build_dialog_box() -> String:
     var ok_button = active_button_style.render("Yes")
     var cancel_button = button_style.render("No")
 
-    var question = mog.Style(width=50).text_alignment(Position.CENTER).render("Are you sure you want to deploy?")
+    var question = mog.Style(width=50).text_alignment(Position.center).render("Are you sure you want to deploy?")
 
-    var buttons = join_horizontal(Position.TOP, ok_button, cancel_button)
-    var ui = join_vertical(Position.CENTER, question, buttons)
+    var buttons = join_horizontal(Position.top, ok_button, cancel_button)
+    var ui = join_vertical(Position.center, question, buttons)
 
     return WhitespaceRenderer(style=mog.Style(foreground=subtle), chars="⣾⣽⣻⢿⡿⣟⣯⣷").place(
         dialog_box_style.render(ui),
         width,
         9,
-        Alignment(Position.CENTER),
+        Alignment(Position.center),
     )
 
 
@@ -163,7 +163,7 @@ def build_lists() -> String:
         mog.Style(
             height=8,
             width=column_width + 1,
-            border=Border.NORMAL,
+            border=Border.normal,
             margin=Margin(right=2),
         )
         .border_side_rendering(top=False, bottom=False, left=False)
@@ -172,7 +172,7 @@ def build_lists() -> String:
 
     var list_header = (
         mog.Style(
-            border=Border.NORMAL,
+            border=Border.normal,
             margin=Margin(right=2),
         )
         .border_side_rendering(top=False, right=False, left=False)
@@ -195,10 +195,10 @@ def build_lists() -> String:
         builder.write("\n")
 
     var lists = join_horizontal(
-        Position.TOP,
+        Position.top,
         list_style.render(
             join_vertical(
-                Position.LEFT,
+                Position.left,
                 list_header.render("Citrus Fruits to Try"),
                 check_mark + list_done.render("Grapefruit"),
                 check_mark + list_done.render("Yuzu"),
@@ -209,7 +209,7 @@ def build_lists() -> String:
         ),
         list_style.width(column_width - 1).render(
             join_vertical(
-                Position.LEFT,
+                Position.left,
                 list_header.render("Programming Languages"),
                 list_item.render("Mojo"),
                 list_item.render("Rust"),
@@ -220,7 +220,7 @@ def build_lists() -> String:
         ),
     )
 
-    return join_horizontal(Position.TOP, lists, builder)
+    return join_horizontal(Position.top, lists, builder)
 
 
 def build_history() -> String:
@@ -231,7 +231,7 @@ def build_history() -> String:
         margin=Margin(right=3),
         foreground=mog.Color(0xFFFDF5),
         background=highlight,
-    ).text_alignment(Position.LEFT, axis=Axis.horizontal)
+    ).text_alignment(Position.left, axis=Axis.horizontal)
 
     comptime history_a = (
         "The Romans learned from the Greeks that quinces slowly cooked with honey would 'set' when cool. The Apicius"
@@ -251,9 +251,9 @@ def build_history() -> String:
     )
 
     return join_horizontal(
-        Position.TOP,
-        history_style.text_alignment(Position.RIGHT, axis=.horizontal).render(history_a),
-        history_style.text_alignment(Position.CENTER, axis=.horizontal).render(history_b),
+        Position.top,
+        history_style.text_alignment(Position.right, axis=.horizontal).render(history_a),
+        history_style.text_alignment(Position.center, axis=.horizontal).render(history_b),
         history_style.margin(right=0).render(history_c),
     )
 
@@ -264,7 +264,7 @@ def build_status_bar() -> String:
     var status_style = mog.Style(foreground=mog.Color(0xFFFDF5), background=mog.Color(0xFF5F87), padding=Padding(1, 0))
 
     var encoding_style = status_nugget_style.background(mog.Color(0xA550DF)).text_alignment(
-        Position.RIGHT, axis=.horizontal
+        Position.right, axis=.horizontal
     )
     var status_text_style = status_bar_style.padding(left=1)
     var fish_cake_style = status_nugget_style.background(mog.Color(0x6124DF))
@@ -276,7 +276,7 @@ def build_status_bar() -> String:
     var status_val = status_text_style.width(width - used if width > used else 0).render("Ravishing")
 
     var bar = join_horizontal(
-        Position.TOP,
+        Position.top,
         status_key,
         status_val,
         encoding,

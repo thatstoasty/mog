@@ -1,5 +1,5 @@
 import mog
-from mog import Profile, Padding, Emphasis
+from mog import Profile, Padding
 
 # TODO: There's an issue with rows being taller than 1 line. Adding vertical padding will break the table.
 comptime style = mog.Style(Profile.true_color, padding=Padding(1, 0))

@@ -1,6 +1,4 @@
 """A module for joining text blocks in the terminal."""
-from std import math
-
 from mist.transform.ansi import printable_rune_width
 from mog._extensions import get_widest_line, buffer_size, newline, whitespace
 from mog._properties import Axis

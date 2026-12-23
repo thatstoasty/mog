@@ -4,8 +4,7 @@ from std.testing import TestSuite
 import mog
 from mog.size import get_width, get_height
 from mog.style import _maybe_convert_tabs, _apply_border
-from mog._properties import PropKey
-from mog import Position, Profile, Emphasis, Axis
+from mog import Position, Profile
 from harness import run_suite
 
 

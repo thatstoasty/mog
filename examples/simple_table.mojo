@@ -1,13 +1,11 @@
 from std.time import perf_counter_ns
 
 from mog.border import Border
-from mog.join import join_horizontal, join_vertical
 from mog.style import Style
 
 import mog
 from mog import Position, Alignment, Padding
 from mog.table import Data, Table
-from mog.table.table import default_styles
 
 
 def dummy_style_func[columns: Int](data: Data[columns], row: UInt, col: UInt) -> Style

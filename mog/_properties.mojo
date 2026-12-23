@@ -1,4 +1,3 @@
-from mog.position import Position
 from mog.color import TerminalColor, NoColor
 
 

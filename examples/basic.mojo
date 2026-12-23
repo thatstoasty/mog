@@ -1,5 +1,4 @@
 import mog
-from mog import Padding, Emphasis
 
 
 def main():

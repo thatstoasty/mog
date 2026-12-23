@@ -1,14 +1,12 @@
 import mist
-from mist.transform.ansi import printable_rune_width
 from mog.align import Alignment
 from mog.border import Border
 from mog.join import join_horizontal, join_vertical
-from mog.renderer import Renderer
 from mog.size import get_width
 from mog.whitespace import WhitespaceRenderer
 
 import mog
-from mog import Position, Padding, Margin, Emphasis, Axis
+from mog import Position, Padding, Margin, Emphasis
 
 
 comptime width: UInt = 96

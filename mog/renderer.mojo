@@ -1,6 +1,5 @@
 """A module for rendering text in the terminal."""
 import mist
-from mog.position import Position
 
 
 # Working on terminal background querying, currently it defaults to dark background terminal.

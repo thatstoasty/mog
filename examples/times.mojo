@@ -1,13 +1,11 @@
 from std.time import perf_counter_ns
 
 from mog.border import Border
-from mog.join import join_horizontal, join_vertical
+from mog.join import join_horizontal
 from mog.style import Style
 
 import mog
 from mog import Position, Emphasis, Padding, Alignment
-from mog.table import Data, Table
-from mog.table.table import default_styles
 
 
 def test_horizontal_joined_paragraphs():

@@ -1,7 +1,13 @@
 [workspace]
+name = "mog"
+version = "0.5.3"
 description = "Style definitions for nice terminal layouts."
 authors = ["Mikhail Tavarez <miktavarez@gmail.com>"]
-channels = ["conda-forge", "https://conda.modular.com/max"]
+channels = [
+    "https://conda.modular.com/max",
+    "https://forge.mojolang.org",
+    "conda-forge"
+]
 platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
 license = "MIT"
 license-file = "LICENSE"
@@ -13,7 +19,7 @@ preview = ["pixi-build"]
 [tasks]
 tests = "sh -c 'find test -name \"test_*.mojo\" -exec mojo -D ASSERT=all -I . {} \\;'"
 benchmarks = "mojo -D ASSERT=all -I . benchmarks/run.mojo --print-relative"
-examples = "sh -c 'find examples -name \"*.mojo\" -exec mojo -D ASSERT=all -I . {} \\;'"
+examples = "sh -c 'status=0; for f in $(find examples -name \"*.mojo\"); do echo \"== $f\"; mojo -D ASSERT=all -I . \"$f\" || status=1; done; exit $status'"
 test_readme_examples = "sh -c 'mkdir -p build && mojo build scripts/test_readme_examples.mojo -o build/test_readme_examples && ./build/test_readme_examples'"
 
 # Linting and Formatting
@@ -25,27 +31,28 @@ sort_imports = "isort **/*.mojo -m 3 --line-length 120 --lines-after-imports 2 -
 format = [{ task = "mojo_format" }, { task = "sort_imports" }]
 
 [package]
-name = "mog"
-version = "0.5.2"
+name = { workspace = true }
+version = { workspace = true }
+publish = true
 
 [package.build]
-backend = { name = "pixi-build-mojo", version = ">=0.2.10,<0.3" }
+backend = { name = "pixi-build-mojo", version = ">=0.2.10.20261221", channels = ["https://prefix.dev/pixi-build-backends", "conda-forge"] }
 
 [dependencies]
 mojo = ">=1.3.0,<1.4.0"
-mist = { git = "https://github.com/thatstoasty/mist.git", tag = "v0.4.3" }
+mist = ">=0.4.6,<0.5"
 
 [package.build-dependencies]
 mojo-compiler = ">=1.3.0,<1.4.0"
-mist = { git = "https://github.com/thatstoasty/mist.git", tag = "v0.4.3" }
+mist = ">=0.4.6,<0.5"
 
 [package.host-dependencies]
 mojo-compiler = ">=1.3.0,<1.4.0"
-mist = { git = "https://github.com/thatstoasty/mist.git", tag = "v0.4.3" }
+mist = ">=0.4.6,<0.5"
 
 [package.run-dependencies]
 mojo-compiler = ">=1.3.0,<1.4.0"
-mist = { git = "https://github.com/thatstoasty/mist.git", tag = "v0.4.3" }
+mist = ">=0.4.6,<0.5"
 
 [feature.lint.dependencies]
 isort = ">=8.0.1,<9"

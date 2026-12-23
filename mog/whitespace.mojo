@@ -1,7 +1,7 @@
 """A module for rendering whitespace in the terminal."""
 from mist.transform import ansi
 from mist import Profile
-from mog._extensions import get_lines, get_widest_line, buffer_size, whitespace, newline
+from mog._extensions import get_widest_line, buffer_size, whitespace, newline
 from mog.align import Alignment
 from mog.position import Position
 from mog.renderer import Renderer

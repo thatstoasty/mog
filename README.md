@@ -22,6 +22,20 @@ First, you'll need to enable the `pixi-build` preview by adding this to the `wor
 preview = ["pixi-build"]
 ```
 
+### Installing it from `mojo-forge`
+
+The `mog` package can be installed from Modular's Conda channel. The channel must be in the list of channels for your `Pixi` project's workspace. If it's not there, you can add it with:
+
+```bash
+pixi workspace channel add "https://forge.mojolang.org"
+```
+
+Next, add `mog` to your project's dependencies and install it with the following command:
+
+```bash
+pixi add mog && pixi install
+```
+
 ### Building it from source
 
 There's two ways to build `mog` from source: directly from the Git repository or by cloning the repository locally.
@@ -31,7 +45,7 @@ There's two ways to build `mog` from source: directly from the Git repository or
 Run the following commands in your terminal:
 
 ```bash
-pixi add mog --git "https://github.com/thatstoasty/mog.git" --tag "v0.5.2" && pixi install
+pixi add mog --git "https://github.com/thatstoasty/mog.git" --tag "v0.5.3" && pixi install
 ```
 
 #### Building from source: Local

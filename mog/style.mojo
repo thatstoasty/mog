@@ -2,11 +2,9 @@
 import mist
 from mist.transform import truncate, word_wrap, wrap
 from mist.transform.ansi import printable_rune_width
-from mog._extensions import get_lines, get_widest_line, pad_left, pad_right, whitespace, newline, buffer_size
+from mog._extensions import get_widest_line, pad_left, pad_right, whitespace, newline, buffer_size
 from mog._properties import (
     BorderColor,
-    Coloring,
-    Dimensions,
     Margin,
     Padding,
     Properties,
@@ -21,12 +19,7 @@ from mog.border import (
     render_horizontal_edge,
 )
 from mog.color import (
-    AdaptiveColor,
-    ANSIColor,
     TerminalColor,
-    Color,
-    CompleteAdaptiveColor,
-    CompleteColor,
     NoColor,
 )
 from mog.position import Position
